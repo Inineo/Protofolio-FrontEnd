@@ -539,13 +539,15 @@ function nl2br(str) {
     if (!res.ok) throw new Error('Network response was not ok');
     const data = await res.json();
 
-    // ID Project yang ingin ditampilkan (Manual)
-    const manualIds = [1, 2, 3, 4, 5, 6, 7,]; // Ganti atau tambah angka di dalam kurung siku ini dengan ID project Anda
+    // Ambil project yang diberi bintang (isFeatured)
+    let featuredProjects = data.projects.filter(p => p.isFeatured);
 
-    // Filter berdasarkan manualIds dan batasi maksimal 9
-    const projects = data.projects
-      .filter(p => manualIds.includes(p.id))
-      .slice(0, 9);
+    // Fallback: jika belum ada project yang dibintangi, tampilkan project terbaru
+    if (featuredProjects.length === 0) {
+      featuredProjects = data.projects;
+    }
+
+    const projects = featuredProjects.slice(0, 9);
 
     if (projects.length === 0) {
       track.innerHTML = '<p style="color:var(--clr-gray); padding: 2rem;">No projects found.</p>';
