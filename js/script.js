@@ -598,26 +598,6 @@ function nl2br(str) {
   }
 })();
 
-/* ── 10. CONTACT FORM (via EmailJS — langsung dari browser) ──── */
-/*
- *  CARA SETUP EmailJS (gratis 200 email/bulan):
- *  1. Buka https://www.emailjs.com → Sign Up (gratis)
- *  2. Klik "Email Services" → "Add New Service" → pilih "Gmail"
- *     → hubungkan akun inineo192@gmail.com → catat SERVICE_ID
- *  3. Klik "Email Templates" → "Create New Template" →
- *     Subject : Pesan baru dari {{from_name}}
- *     Content :
- *       Nama  : {{from_name}}
- *       Email : {{from_email}}
- *       Pesan : {{message}}
- *     → Save → catat TEMPLATE_ID
- *  4. Klik "Account" → catat PUBLIC_KEY
- *  5. Ganti 3 nilai di bawah ini:
- */
-// Kredensial EmailJS dimuat dari js/config.js (tidak ada di Git).
-// Pastikan js/config.js sudah diupload ke hosting.
-
-emailjs.init(EMAILJS_PUBLIC_KEY);
 const contactForm = document.getElementById('contactForm');
 const formSuccess = document.getElementById('formSuccess');
 
@@ -643,14 +623,22 @@ if (contactForm) {
     btnText.textContent = 'Mengirim...';
     formSuccess.textContent = '';
 
-    // ── Kirim via EmailJS ─────────────────────────────────────
+    // ── Kirim ke server; kredensial SMTP tetap di PHP ─────────
     try {
-      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-        name: nameVal,
-        email: emailVal,
-        message: messageVal,
-        time: new Date().toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'short' }),
-      }, EMAILJS_PUBLIC_KEY);
+      const response = await fetch('../contact.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          name: nameVal,
+          email: emailVal,
+          message: messageVal,
+        }),
+      });
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.msg || 'Gagal mengirim pesan.');
+      }
 
       // ── Sukses ────────────────────────────────────────────
       formSuccess.style.color = '#27c93f';
@@ -659,7 +647,7 @@ if (contactForm) {
 
     } catch (err) {
       // ── Gagal ─────────────────────────────────────────────
-      console.error('EmailJS error:', err);
+      console.error('Contact form error:', err);
       formSuccess.style.color = '#ff5f56';
       formSuccess.textContent = '✕ Gagal mengirim pesan. Coba lagi nanti.';
     }
