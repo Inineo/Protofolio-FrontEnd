@@ -961,6 +961,16 @@ body:hover .cursor {
   color: var(--clr-yellow);
 }
 
+.stat__num--no-plus::before {
+  content: '<';
+  font-size: 1.2rem;
+  color: var(--clr-yellow);
+}
+
+.stat__num--no-plus::after {
+  content: '';
+}
+
 .stat__label {
   display: block;
   font-size: 0.7rem;

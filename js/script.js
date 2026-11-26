@@ -142,6 +142,7 @@ document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 /* ── 5. COUNTER ANIMATION ───────────────── */
 function animateCounter(el) {
   const target = parseInt(el.dataset.target, 10);
+  if (isNaN(target)) return;
   const duration = 1400;
   const start = performance.now();
 
