@@ -658,3 +658,62 @@ if (contactForm) {
     btnText.textContent = 'Kirim Pesan';
   });
 }
+
+/* ── 10. SMART SECTION SNAP SCROLL ──────── */
+(() => {
+  const snapSections = ['#splash', '#hero', '#about', '#services', '#portfolio', '#contact']
+    .map(sel => document.querySelector(sel))
+    .filter(Boolean);
+
+  if (snapSections.length < 2) return;
+
+  let isSnapping = false;
+  let snapTimer = null;
+
+  function getCurrentSectionIndex() {
+    const marker = window.scrollY + window.innerHeight * 0.35;
+    let idx = 0;
+    for (let i = 0; i < snapSections.length; i++) {
+      if (snapSections[i].offsetTop <= marker) idx = i;
+    }
+    return idx;
+  }
+
+  window.addEventListener('wheel', e => {
+    if (window.innerWidth <= 768) return;
+    if (e.ctrlKey || e.metaKey) return;
+    if (mobileMenu && mobileMenu.classList.contains('open')) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (Math.abs(e.deltaY) < 8) return;
+
+    if (isSnapping) {
+      e.preventDefault();
+      return;
+    }
+
+    const dir = e.deltaY > 0 ? 1 : -1;
+    const currentIdx = getCurrentSectionIndex();
+    const currentEl = snapSections[currentIdx];
+    const rect = currentEl.getBoundingClientRect();
+
+    // Biarkan scroll normal jika bagian bawah/atas section masih di luar layar
+    if (dir > 0 && rect.bottom > window.innerHeight + 24) return;
+    if (dir < 0 && rect.top < -24) return;
+
+    const targetIdx = currentIdx + dir;
+    if (targetIdx < 0 || targetIdx >= snapSections.length) return;
+
+    e.preventDefault();
+    isSnapping = true;
+
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const targetTop = Math.min(snapSections[targetIdx].offsetTop, maxScroll);
+
+    window.scrollTo({ top: targetTop, behavior: 'smooth' });
+
+    clearTimeout(snapTimer);
+    snapTimer = setTimeout(() => {
+      isSnapping = false;
+    }, 450);
+  }, { passive: false });
+})();
