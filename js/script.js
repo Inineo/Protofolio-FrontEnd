@@ -173,14 +173,14 @@ const terminalBody = document.getElementById('terminalBody');
 
 const terminalLines = [
   { type: 'prompt', text: '$ whoami' },
-  { type: 'out', text: 'Figriaone — Frontend Dev, UI/UX designer, Game Developer' },
+  { type: 'out', text: 'Figriaone — Fullstack Dev, AI Engineer, System Analyst' },
   { type: 'prompt', text: '$ ls skills/' },
-  { type: 'highlight', text: 'React  Next.js  Supabase  JavaScript  Figma  Git' },
+  { type: 'highlight', text: 'React  Next.js  Node.js  Python  LLM/RAG  SQL  Git' },
   { type: 'prompt', text: '$ cat mission.txt' },
-  { type: 'out', text: 'Building creative product with functional, vibrant & aesthetic.' },
-  { type: 'out', text: 'Clean code. Sharp design. No compromise.' },
+  { type: 'out', text: 'Architecting scalable systems with AI-powered intelligence.' },
+  { type: 'out', text: 'Solid logic. Clean code. End-to-end execution.' },
   { type: 'prompt', text: '$ ./start_project.sh' },
-  { type: 'success', text: '✓ Ready to build something great.' },
+  { type: 'success', text: '✓ System online. Ready to build.' },
   { type: 'cursor', text: '' },
 ];
 
