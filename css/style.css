@@ -1949,6 +1949,71 @@ textarea::placeholder {
   .service-card {
     padding: 1.25rem;
   }
+
+  /* About mobile compact */
+  .about {
+    min-height: auto;
+    padding-top: calc(var(--header-h) + 1rem) !important;
+    padding-bottom: var(--space-md) !important;
+  }
+
+  .about__grid {
+    gap: 1.25rem;
+  }
+
+  .about__right {
+    order: -1;
+    max-width: 100%;
+  }
+
+  .about__decorbox {
+    display: none;
+  }
+
+  .about__card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    text-align: left;
+    padding: 0.9rem 1rem;
+    gap: 0.5rem 0.9rem;
+  }
+
+  .about__avatar {
+    grid-row: 1 / 3;
+  }
+
+  .pas-foto {
+    width: 76px;
+    height: 96px;
+    aspect-ratio: auto;
+  }
+
+  .about__card-badges {
+    grid-column: 2;
+    justify-content: flex-start;
+    gap: 0.4rem;
+  }
+
+  .about__card-badges .badge {
+    font-size: 0.65rem;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .about .section-heading {
+    font-size: 1.45rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .about__body {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    margin-bottom: 0.65rem;
+  }
+
+  .github-tracker {
+    margin-top: 1rem;
+  }
 }
 
 @media (min-width: 901px) {
@@ -2085,21 +2150,37 @@ textarea::placeholder {
 
 @media (max-width: 600px) {
   .github-tracker {
-    padding: 0.85rem 1rem;
+    padding: 0.65rem 0.85rem;
   }
 
   .github-tracker__header {
-    font-size: 0.72rem;
-    gap: 0.35rem 0.75rem;
+    font-size: 0.68rem;
+    gap: 0.25rem 0.6rem;
+    margin-bottom: 0.35rem;
   }
 
   .github-tracker__stats {
-    gap: 0.75rem;
+    gap: 0.65rem;
+  }
+
+  .github-tracker__graph {
+    grid-auto-columns: 7px;
+    grid-template-rows: repeat(7, 7px);
+    gap: 2px;
+  }
+
+  .gh-day,
+  .github-tracker__legend i {
+    width: 7px;
+    height: 7px;
+    min-width: 7px;
   }
 
   .github-tracker__footer {
     flex-wrap: wrap;
-    gap: 0.4rem 0.75rem;
+    gap: 0.3rem 0.6rem;
+    margin-top: 0.35rem;
+    font-size: 0.62rem;
   }
 }
 
