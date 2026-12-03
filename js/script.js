@@ -496,6 +496,13 @@ function initCarousel() {
     }, durationMs + 15);
   }
 
+  function snapByDirection(dragDelta) {
+    if (Math.abs(dragDelta) < 10) return;
+    const baseIdx = wrapIntoMiddle(startCardIdx);
+    const dir = dragDelta < 0 ? 1 : -1;
+    animateToCardIndex(baseIdx + dir, 360);
+  }
+
   // ── DRAG (mouse) ────────────────────────
   carousel.addEventListener('mousedown', e => {
     isDragging = true;
@@ -537,6 +544,7 @@ function initCarousel() {
     if (!isDragging) return;
     isDragging = false;
     carousel.classList.remove('is-dragging');
+    snapByDirection(lastDragDelta);
     scheduleResume();
   });
 
@@ -600,9 +608,20 @@ function initCarousel() {
     setTranslate(tx);
   }, { passive: false });
 
-  function finishTouchDrag() {
+  function finishTouchDrag(e) {
     if (!isDragging) return;
     isDragging = false;
+    let dx = touchTotalDx;
+    if (e && e.changedTouches && e.changedTouches.length) {
+      const endDx = e.changedTouches[0].clientX - touchInitialX;
+      const endDy = e.changedTouches[0].clientY - touchDragStartY;
+      if (Math.abs(endDx) > Math.abs(dx)) dx = endDx;
+      if (touchMode === 'h' || (touchMode === null && Math.abs(dx) >= 10 && Math.abs(dx) >= Math.abs(endDy))) {
+        snapByDirection(dx);
+      }
+    } else if (touchMode === 'h') {
+      snapByDirection(dx);
+    }
     touchMode = null;
     scheduleResume();
   }
