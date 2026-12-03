@@ -1813,10 +1813,6 @@ textarea::placeholder {
     display: none;
   }
 
-  body {
-    padding-bottom: 64px;
-  }
-
   .mobile-bottom-nav {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -1879,6 +1875,12 @@ textarea::placeholder {
 @media (max-width: 640px) {
 
   /* Splash */
+  .splash {
+    min-height: 100vh;
+    min-height: 100svh;
+    height: 100svh;
+  }
+
   .splash__photo-wrap {
     height: 50vh;
   }
@@ -2154,6 +2156,44 @@ textarea::placeholder {
 
   .github-tracker {
     margin-top: clamp(0.35rem, 1svh, 0.65rem);
+  }
+
+  /* Portfolio & Footer (Contact) mobile section framing */
+  .portfolio {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: calc(var(--header-h) + 0.5rem) !important;
+    padding-bottom: 4.5rem !important;
+  }
+
+  .portfolio .section-header {
+    margin-bottom: 0.75rem;
+  }
+
+  .carousel {
+    padding-block: 0.5rem;
+  }
+
+  .footer {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: calc(var(--header-h) + 0.5rem) !important;
+    padding-bottom: 4.75rem !important;
+  }
+
+  .footer__grid {
+    gap: 1.25rem;
+  }
+
+  .footer__bottom {
+    margin-top: 1.25rem;
+    padding-top: 0.85rem;
   }
 }
 

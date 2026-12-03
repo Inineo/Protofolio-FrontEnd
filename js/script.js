@@ -671,6 +671,7 @@ if (contactForm) {
   let snapTimer = null;
   let touchStartY = 0;
   let touchStartX = 0;
+  let touchStartTime = 0;
   let ignoreTouch = false;
 
   function getCurrentSectionIndex() {
@@ -731,13 +732,18 @@ if (contactForm) {
     ignoreTouch = false;
     touchStartY = e.touches[0].clientY;
     touchStartX = e.touches[0].clientX;
+    touchStartTime = performance.now();
   }, { passive: true });
 
   window.addEventListener('touchend', e => {
     if (ignoreTouch || !e.changedTouches.length) return;
     const dy = touchStartY - e.changedTouches[0].clientY;
     const dx = touchStartX - e.changedTouches[0].clientX;
-    if (Math.abs(dy) < 40 || Math.abs(dx) > Math.abs(dy)) return;
+    const dt = performance.now() - touchStartTime;
+    const velocity = Math.abs(dy) / Math.max(dt, 1);
+
+    // Snap hanya jika swipe cepat (bukan tahan & tarik pelan)
+    if (dt > 280 || Math.abs(dy) < 45 || velocity < 0.35 || Math.abs(dx) > Math.abs(dy)) return;
 
     trySnap(dy > 0 ? 1 : -1);
   }, { passive: true });
