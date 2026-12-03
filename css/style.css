@@ -1879,10 +1879,13 @@ textarea::placeholder {
     min-height: 100vh;
     min-height: 100svh;
     height: 100svh;
+    padding-top: var(--header-h);
+    padding-bottom: 4.5rem;
   }
 
   .splash__photo-wrap {
-    height: 50vh;
+    height: clamp(48svh, 58svh, 64svh);
+    margin-bottom: 1.75rem;
   }
 
   .splash__bg-text {
@@ -1890,7 +1893,7 @@ textarea::placeholder {
   }
 
   .splash__role {
-    font-size: 0.6rem;
+    font-size: clamp(0.58rem, 1.7vw, 0.66rem);
   }
 
   .splash__role--tl,
@@ -1905,22 +1908,27 @@ textarea::placeholder {
 
   .splash__role--tl,
   .splash__role--tr {
-    top: 18%;
+    top: 14%;
   }
 
   .splash__role--bl,
   .splash__role--br {
-    bottom: 14%;
+    bottom: 20%;
   }
 
   .splash__bottom {
+    bottom: 5rem;
     padding-inline: var(--space-sm);
     flex-wrap: wrap;
     gap: 0.5rem;
   }
 
   .splash__scroll {
-    bottom: 1.5rem;
+    bottom: 5rem;
+  }
+
+  .splash__scroll-line {
+    height: 28px;
   }
 
   /* Hero & others */
