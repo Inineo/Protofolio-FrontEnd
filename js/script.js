@@ -454,13 +454,17 @@ function initCarousel() {
 
   let startCardIdx = 0;
 
-  function snapToCard(dragDelta, dragDuration) {
+  function snapToCard(dragDelta) {
     const cards = Array.from(track.children);
-    if (!cards.length || Math.abs(dragDelta) < 15) return;
+    if (!cards.length) return;
 
     const viewportCenter = carousel.clientWidth / 2;
+    const cardW = cachedCardWidth > 0 ? cachedCardWidth : 280;
     let targetIdx;
-    if (dragDuration < 320 && Math.abs(dragDelta) >= 45) {
+
+    if (Math.abs(dragDelta) < 25) {
+      targetIdx = startCardIdx;
+    } else if (Math.abs(dragDelta) < cardW * 0.9) {
       targetIdx = dragDelta < 0
         ? Math.min(cards.length - 1, startCardIdx + 1)
         : Math.max(0, startCardIdx - 1);
@@ -473,7 +477,7 @@ function initCarousel() {
 
     autoX = centeredX;
     clearTimeout(snapTimeout);
-    track.style.transition = 'transform 0.38s cubic-bezier(0.25, 0.8, 0.25, 1)';
+    track.style.transition = 'transform 0.36s cubic-bezier(0.25, 0.8, 0.25, 1)';
     setTranslate(centeredX);
     snapTimeout = setTimeout(() => {
       track.style.transition = 'none';
@@ -482,7 +486,7 @@ function initCarousel() {
         autoX = nx;
         setTranslate(nx);
       }
-    }, 390);
+    }, 370);
   }
 
   // ── DRAG (mouse) ────────────────────────
@@ -490,7 +494,6 @@ function initCarousel() {
     isDragging = true;
     dragStartX = e.clientX;
     dragStartScroll = currentX;
-    dragStartTime = performance.now();
     lastDragDelta = 0;
     clearTimeout(snapTimeout);
     track.style.transition = 'none';
@@ -527,7 +530,7 @@ function initCarousel() {
     if (!isDragging) return;
     isDragging = false;
     carousel.classList.remove('is-dragging');
-    snapToCard(lastDragDelta, performance.now() - dragStartTime);
+    if (Math.abs(lastDragDelta) >= 12) snapToCard(lastDragDelta);
     scheduleResume();
   });
 
@@ -542,7 +545,6 @@ function initCarousel() {
     dragStartX = e.touches[0].clientX;
     touchDragStartY = e.touches[0].clientY;
     dragStartScroll = currentX;
-    dragStartTime = performance.now();
     lastDragDelta = 0;
     clearTimeout(snapTimeout);
     track.style.transition = 'none';
@@ -552,15 +554,21 @@ function initCarousel() {
 
   carousel.addEventListener('touchmove', e => {
     if (!isDragging || e.touches.length !== 1) return;
-    const dx = e.touches[0].clientX - dragStartX;
-    const dy = e.touches[0].clientY - touchDragStartY;
+    const rawDx = e.touches[0].clientX - dragStartX;
+    const rawDy = e.touches[0].clientY - touchDragStartY;
 
-    if (!touchMode && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
-      touchMode = Math.abs(dx) > Math.abs(dy) * 1.15 ? 'h' : 'v';
+    if (!touchMode && (Math.abs(rawDx) > 10 || Math.abs(rawDy) > 10)) {
+      if (Math.abs(rawDx) > Math.abs(rawDy) * 1.15) {
+        touchMode = 'h';
+        dragStartX = e.touches[0].clientX;
+      } else {
+        touchMode = 'v';
+      }
     }
-    if (touchMode === 'v') return;
-    if (touchMode === 'h') e.preventDefault();
+    if (touchMode !== 'h') return;
+    e.preventDefault();
 
+    const dx = e.touches[0].clientX - dragStartX;
     const total = cachedTotalWidth;
     lastDragDelta = dx;
     let tx = dragStartScroll + dx;
@@ -584,8 +592,8 @@ function initCarousel() {
   function finishTouchDrag() {
     if (!isDragging) return;
     isDragging = false;
-    if (touchMode !== 'v') {
-      snapToCard(lastDragDelta, performance.now() - dragStartTime);
+    if (touchMode === 'h') {
+      snapToCard(lastDragDelta);
     }
     touchMode = null;
     scheduleResume();
@@ -595,18 +603,32 @@ function initCarousel() {
   window.addEventListener('touchcancel', finishTouchDrag, { passive: true });
 
   // ── ARROW BUTTONS ────────────────────────
-  function scrollBy(amount) {
+  function scrollBy(dir) {
+    const cards = Array.from(track.children);
+    if (!cards.length) return;
     pauseAuto();
-    const nx = normalizeX(currentX + amount);
-    autoX = nx;
-    track.style.transition = 'transform 0.45s cubic-bezier(0.4,0,0.2,1)';
-    setTranslate(nx);
-    setTimeout(() => { track.style.transition = 'none'; }, 460);
+    startCardIdx = getClosestCardIndex();
+    const targetIdx = Math.max(0, Math.min(cards.length - 1, startCardIdx + dir));
+    const targetCard = cards[targetIdx];
+    const centeredX = (carousel.clientWidth / 2) - (targetCard.offsetLeft + targetCard.offsetWidth / 2);
+
+    autoX = centeredX;
+    clearTimeout(snapTimeout);
+    track.style.transition = 'transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1)';
+    setTranslate(centeredX);
+    snapTimeout = setTimeout(() => {
+      track.style.transition = 'none';
+      const nx = normalizeX(currentX);
+      if (nx !== currentX) {
+        autoX = nx;
+        setTranslate(nx);
+      }
+    }, 410);
     scheduleResume();
   }
 
-  if (prevBtn) prevBtn.addEventListener('click', () => scrollBy(cachedCardWidth));
-  if (nextBtn) nextBtn.addEventListener('click', () => scrollBy(-cachedCardWidth));
+  if (prevBtn) prevBtn.addEventListener('click', () => scrollBy(-1));
+  if (nextBtn) nextBtn.addEventListener('click', () => scrollBy(1));
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
