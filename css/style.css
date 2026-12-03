@@ -1407,6 +1407,7 @@ body:hover .cursor {
   overflow: hidden;
   padding-block: var(--space-md);
   cursor: grab;
+  touch-action: pan-y;
 }
 
 .carousel.is-dragging {
