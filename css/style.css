@@ -1126,13 +1126,14 @@ body:hover .cursor {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  /* Override generic .section padding-block */
-  padding-block: clamp(var(--space-lg), 6vh, var(--space-2xl)) !important;
+  /* Override generic .section padding-block, keep clear of fixed header */
+  padding-top: clamp(78px, 9vh, 96px) !important;
+  padding-bottom: var(--space-sm) !important;
 }
 
 .about__grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.1fr 0.9fr;
   gap: clamp(var(--space-lg), 5vw, var(--space-xl));
   align-items: center;
   width: 100%;
@@ -1141,7 +1142,7 @@ body:hover .cursor {
 .about__body {
   color: var(--clr-grey-light);
   margin-bottom: var(--space-sm);
-  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  font-size: clamp(0.95rem, 1.2vw, 1.12rem);
   line-height: 1.75;
 }
 
@@ -1173,6 +1174,9 @@ body:hover .cursor {
 /* About card */
 .about__card-wrap {
   position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin-left: auto;
 }
 
 .about__decorbox {
@@ -1193,12 +1197,12 @@ body:hover .cursor {
   background: var(--clr-bg-3);
   border: 1px solid var(--clr-border);
   border-radius: var(--radius-md);
-  padding: var(--space-lg);
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: var(--space-sm);
+  gap: 0.75rem;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
   transition: transform 0.3s var(--ease), box-shadow 0.3s;
 }
@@ -1221,7 +1225,7 @@ body:hover .cursor {
 
 /* Pas Foto Avatar */
 .pas-foto {
-  width: clamp(180px, 20vw, 280px);
+  width: clamp(175px, 18vw, 235px);
   aspect-ratio: 3 / 4;
   object-fit: cover;
   border: 2px solid var(--clr-border-b);
@@ -1892,5 +1896,137 @@ textarea::placeholder {
 @media (min-width: 901px) {
   .mobile-menu {
     display: none;
+  }
+}
+
+/* ── GITHUB ACTIVITY TRACKER ────────────── */
+.github-tracker {
+  margin-top: 1.25rem;
+  padding: 0.7rem 1.15rem;
+  background: var(--clr-bg-3);
+  border: 1px solid var(--clr-border);
+  border-radius: 10px;
+  width: 100%;
+}
+
+.github-tracker__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.github-tracker__title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--clr-white);
+}
+
+.github-tracker__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--clr-yellow);
+  box-shadow: 0 0 8px var(--clr-yellow);
+}
+
+.github-tracker__user {
+  color: var(--clr-blue);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.github-tracker__user:hover {
+  color: var(--clr-yellow);
+}
+
+.github-tracker__stats {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  color: var(--clr-grey-light);
+}
+
+.github-tracker__stat strong {
+  color: var(--clr-white);
+  font-weight: 700;
+}
+
+.github-tracker__graph-wrap {
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+}
+
+.github-tracker__graph {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(10px, 1fr);
+  grid-template-rows: repeat(7, auto);
+  gap: 3.5px;
+  width: 100%;
+}
+
+.gh-day {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  min-width: 10px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.github-tracker__legend i {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.gh-day[data-level="1"],
+.github-tracker__legend i[data-level="1"] {
+  background: rgba(30, 111, 255, 0.28);
+}
+
+.gh-day[data-level="2"],
+.github-tracker__legend i[data-level="2"] {
+  background: rgba(30, 111, 255, 0.58);
+}
+
+.gh-day[data-level="3"],
+.github-tracker__legend i[data-level="3"] {
+  background: var(--clr-blue);
+}
+
+.gh-day[data-level="4"],
+.github-tracker__legend i[data-level="4"] {
+  background: var(--clr-yellow);
+}
+
+.github-tracker__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--clr-grey);
+}
+
+.github-tracker__legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+@media (max-width: 600px) {
+  .github-tracker {
+    padding: 1rem;
   }
 }

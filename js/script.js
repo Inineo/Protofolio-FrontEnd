@@ -717,3 +717,53 @@ if (contactForm) {
     }, 450);
   }, { passive: false });
 })();
+
+/* ── 11. GITHUB ACTIVITY TRACKER ────────── */
+(() => {
+  const tracker = document.getElementById('githubTracker');
+  const graph = document.getElementById('githubGraph');
+  if (!tracker || !graph) return;
+
+  const username = tracker.dataset.username || 'Inineo';
+  const totalEl = document.getElementById('ghTotalContribs');
+  const reposEl = document.getElementById('ghPublicRepos');
+  const statusEl = document.getElementById('ghStatus');
+
+  (async () => {
+    const [contribRes, profileRes] = await Promise.allSettled([
+      fetch(`https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`),
+      fetch(`https://api.github.com/users/${encodeURIComponent(username)}`)
+    ]);
+
+    if (profileRes.status === 'fulfilled' && profileRes.value.ok) {
+      const profile = await profileRes.value.json();
+      if (reposEl && typeof profile.public_repos === 'number') {
+        reposEl.textContent = profile.public_repos;
+      }
+    }
+
+    if (contribRes.status === 'fulfilled' && contribRes.value.ok) {
+      const data = await contribRes.value.json();
+      const days = Array.isArray(data.contributions) ? data.contributions : [];
+      const total = data.total && typeof data.total.lastYear === 'number'
+        ? data.total.lastYear
+        : days.reduce((sum, d) => sum + (d.count || 0), 0);
+
+      if (totalEl) totalEl.textContent = total;
+
+      const frag = document.createDocumentFragment();
+      days.forEach(d => {
+        const cell = document.createElement('span');
+        cell.className = 'gh-day';
+        cell.dataset.level = String(d.level ?? 0);
+        cell.title = `${d.date}: ${d.count} contribution${d.count === 1 ? '' : 's'}`;
+        frag.appendChild(cell);
+      });
+      graph.innerHTML = '';
+      graph.appendChild(frag);
+      if (statusEl) statusEl.textContent = 'Live synced from GitHub · Last 12 months';
+    } else if (statusEl) {
+      statusEl.textContent = `Unable to load graph — visit github.com/${username}`;
+    }
+  })();
+})();
