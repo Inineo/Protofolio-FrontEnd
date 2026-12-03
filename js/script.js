@@ -771,13 +771,13 @@ if (contactForm) {
     if (lastIsMobile === isMobile) return;
     lastIsMobile = isMobile;
 
-    const visibleDays = isMobile ? allDays.slice(-91) : allDays;
+    const visibleDays = isMobile ? allDays.slice(-182) : allDays;
     const visibleTotal = isMobile
       ? visibleDays.reduce((sum, d) => sum + (d.count || 0), 0)
       : totalYear;
 
     if (totalWrap) {
-      totalWrap.innerHTML = `<strong id="ghTotalContribs">${visibleTotal}</strong> contributions (${isMobile ? '3m' : '1y'})`;
+      totalWrap.innerHTML = `<strong id="ghTotalContribs">${visibleTotal}</strong> contributions (${isMobile ? '6m' : '1y'})`;
     } else if (totalEl) {
       totalEl.textContent = visibleTotal;
     }
@@ -794,7 +794,7 @@ if (contactForm) {
     graph.appendChild(frag);
     if (statusEl) {
       statusEl.textContent = isMobile
-        ? 'Live synced from GitHub · Last 3 months'
+        ? 'Live synced from GitHub · Last 6 months'
         : 'Live synced from GitHub · Last 12 months';
     }
   }
