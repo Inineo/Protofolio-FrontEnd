@@ -757,8 +757,49 @@ if (contactForm) {
 
   const username = tracker.dataset.username || 'Inineo';
   const totalEl = document.getElementById('ghTotalContribs');
+  const totalWrap = totalEl ? totalEl.parentElement : null;
   const reposEl = document.getElementById('ghPublicRepos');
   const statusEl = document.getElementById('ghStatus');
+
+  let allDays = [];
+  let totalYear = 0;
+  let lastIsMobile = null;
+
+  function renderGraph() {
+    if (!allDays.length) return;
+    const isMobile = window.innerWidth <= 640;
+    if (lastIsMobile === isMobile) return;
+    lastIsMobile = isMobile;
+
+    const visibleDays = isMobile ? allDays.slice(-91) : allDays;
+    const visibleTotal = isMobile
+      ? visibleDays.reduce((sum, d) => sum + (d.count || 0), 0)
+      : totalYear;
+
+    if (totalWrap) {
+      totalWrap.innerHTML = `<strong id="ghTotalContribs">${visibleTotal}</strong> contributions (${isMobile ? '3m' : '1y'})`;
+    } else if (totalEl) {
+      totalEl.textContent = visibleTotal;
+    }
+
+    const frag = document.createDocumentFragment();
+    visibleDays.forEach(d => {
+      const cell = document.createElement('span');
+      cell.className = 'gh-day';
+      cell.dataset.level = String(d.level ?? 0);
+      cell.title = `${d.date}: ${d.count} contribution${d.count === 1 ? '' : 's'}`;
+      frag.appendChild(cell);
+    });
+    graph.innerHTML = '';
+    graph.appendChild(frag);
+    if (statusEl) {
+      statusEl.textContent = isMobile
+        ? 'Live synced from GitHub · Last 3 months'
+        : 'Live synced from GitHub · Last 12 months';
+    }
+  }
+
+  window.addEventListener('resize', renderGraph, { passive: true });
 
   (async () => {
     const [contribRes, profileRes] = await Promise.allSettled([
@@ -775,24 +816,11 @@ if (contactForm) {
 
     if (contribRes.status === 'fulfilled' && contribRes.value.ok) {
       const data = await contribRes.value.json();
-      const days = Array.isArray(data.contributions) ? data.contributions : [];
-      const total = data.total && typeof data.total.lastYear === 'number'
+      allDays = Array.isArray(data.contributions) ? data.contributions : [];
+      totalYear = data.total && typeof data.total.lastYear === 'number'
         ? data.total.lastYear
-        : days.reduce((sum, d) => sum + (d.count || 0), 0);
-
-      if (totalEl) totalEl.textContent = total;
-
-      const frag = document.createDocumentFragment();
-      days.forEach(d => {
-        const cell = document.createElement('span');
-        cell.className = 'gh-day';
-        cell.dataset.level = String(d.level ?? 0);
-        cell.title = `${d.date}: ${d.count} contribution${d.count === 1 ? '' : 's'}`;
-        frag.appendChild(cell);
-      });
-      graph.innerHTML = '';
-      graph.appendChild(frag);
-      if (statusEl) statusEl.textContent = 'Live synced from GitHub · Last 12 months';
+        : allDays.reduce((sum, d) => sum + (d.count || 0), 0);
+      renderGraph();
     } else if (statusEl) {
       statusEl.textContent = `Unable to load graph — visit github.com/${username}`;
     }

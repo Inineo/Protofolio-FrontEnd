@@ -2364,16 +2364,18 @@ textarea::placeholder {
   }
 
   .github-tracker__graph {
-    grid-auto-columns: clamp(5px, 0.8svh, 6.5px);
-    grid-template-rows: repeat(7, clamp(5px, 0.8svh, 6.5px));
-    gap: 2px;
+    grid-auto-columns: clamp(8px, 1.3svh, 10px);
+    grid-template-rows: repeat(7, clamp(8px, 1.3svh, 10px));
+    gap: 3px;
+    width: max-content;
+    margin: 0 auto;
   }
 
   .gh-day,
   .github-tracker__legend i {
-    width: clamp(5px, 0.8svh, 6.5px);
-    height: clamp(5px, 0.8svh, 6.5px);
-    min-width: 5px;
+    width: clamp(8px, 1.3svh, 10px);
+    height: clamp(8px, 1.3svh, 10px);
+    min-width: 8px;
   }
 
   .github-tracker__footer {
