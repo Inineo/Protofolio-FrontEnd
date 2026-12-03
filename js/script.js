@@ -324,14 +324,16 @@ function initCarousel() {
   let cachedTotalWidth = 0;
 
   function calculateDimensions() {
-    const c = track.querySelector('.proj-card');
-    if (c) {
-      const rect = c.getBoundingClientRect();
+    const cards = Array.from(track.children);
+    if (cards.length >= 2) {
+      const step = cards[1].offsetLeft - cards[0].offsetLeft;
+      if (step > 0) cachedCardWidth = step;
+    } else if (cards[0]) {
+      const rect = cards[0].getBoundingClientRect();
       cachedCardWidth = (rect.width > 0 ? rect.width : 340) + 24;
     }
 
     if (shouldLoop) {
-      const cards = Array.from(track.children);
       const firstOrig = cards.find(c => c.getAttribute('aria-hidden') !== 'true');
       const firstCloneAfter = cards.find((c, i) => i > cards.indexOf(firstOrig) && c.getAttribute('aria-hidden') === 'true');
       cachedTotalWidth = firstCloneAfter ? (firstCloneAfter.offsetLeft - firstOrig.offsetLeft) : (cachedCardWidth * originalCards.length);
@@ -349,6 +351,9 @@ function initCarousel() {
   let isDragging = false;
   let dragStartX = 0;
   let dragStartScroll = 0;
+  let dragStartTime = 0;
+  let lastDragDelta = 0;
+  let snapTimeout = null;
   let idleTimer = null;
   let autoRunning = shouldLoop;
   let rafId = null;
@@ -430,11 +435,34 @@ function initCarousel() {
     if (progressBar) progressBar.style.width = Math.min(pct, 100) + '%';
   }
 
+  function snapToCard(dragDelta, dragDuration) {
+    if (cachedCardWidth <= 0 || Math.abs(dragDelta) < 8) return;
+
+    const rawIdx = -currentX / cachedCardWidth;
+    let targetIdx;
+    if (dragDuration < 260 && Math.abs(dragDelta) > 25) {
+      targetIdx = dragDelta < 0 ? Math.ceil(rawIdx) : Math.floor(rawIdx);
+    } else {
+      targetIdx = Math.round(rawIdx);
+    }
+
+    const snappedX = normalizeX(-targetIdx * cachedCardWidth);
+    autoX = snappedX;
+    clearTimeout(snapTimeout);
+    track.style.transition = 'transform 0.38s cubic-bezier(0.25, 0.8, 0.25, 1)';
+    setTranslate(snappedX);
+    snapTimeout = setTimeout(() => { track.style.transition = 'none'; }, 390);
+  }
+
   // ── DRAG (mouse) ────────────────────────
   carousel.addEventListener('mousedown', e => {
     isDragging = true;
     dragStartX = e.clientX;
     dragStartScroll = currentX;
+    dragStartTime = performance.now();
+    lastDragDelta = 0;
+    clearTimeout(snapTimeout);
+    track.style.transition = 'none';
     carousel.classList.add('is-dragging');
     pauseAuto();
     e.preventDefault();
@@ -444,6 +472,7 @@ function initCarousel() {
     if (!isDragging) return;
     const total = cachedTotalWidth;
     let dx = e.clientX - dragStartX;
+    lastDragDelta = dx;
     let tx = dragStartScroll + dx;
 
     if (total > 0) {
@@ -464,6 +493,7 @@ function initCarousel() {
     if (!isDragging) return;
     isDragging = false;
     carousel.classList.remove('is-dragging');
+    snapToCard(lastDragDelta, performance.now() - dragStartTime);
     scheduleResume();
   });
 
@@ -472,6 +502,10 @@ function initCarousel() {
     isDragging = true;
     dragStartX = e.touches[0].clientX;
     dragStartScroll = currentX;
+    dragStartTime = performance.now();
+    lastDragDelta = 0;
+    clearTimeout(snapTimeout);
+    track.style.transition = 'none';
     pauseAuto();
   }, { passive: true });
 
@@ -479,6 +513,7 @@ function initCarousel() {
     if (!isDragging) return;
     const total = cachedTotalWidth;
     let dx = e.touches[0].clientX - dragStartX;
+    lastDragDelta = dx;
     let tx = dragStartScroll + dx;
 
     if (total > 0) {
@@ -496,7 +531,9 @@ function initCarousel() {
   }, { passive: true });
 
   carousel.addEventListener('touchend', () => {
+    if (!isDragging) return;
     isDragging = false;
+    snapToCard(lastDragDelta, performance.now() - dragStartTime);
     scheduleResume();
   });
 
