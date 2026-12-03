@@ -435,14 +435,12 @@ function initCarousel() {
     if (progressBar) progressBar.style.width = Math.min(pct, 100) + '%';
   }
 
-  function snapToCard(dragDelta, dragDuration) {
+  function getClosestCardIndex() {
     const cards = Array.from(track.children);
-    if (!cards.length || Math.abs(dragDelta) < 8) return;
-
+    if (!cards.length) return 0;
     const viewportCenter = carousel.clientWidth / 2;
     let closestIdx = 0;
     let minDist = Infinity;
-
     cards.forEach((c, i) => {
       const cardCenter = currentX + c.offsetLeft + c.offsetWidth / 2;
       const dist = Math.abs(cardCenter - viewportCenter);
@@ -451,26 +449,40 @@ function initCarousel() {
         closestIdx = i;
       }
     });
+    return closestIdx;
+  }
 
-    let targetIdx = closestIdx;
-    if (dragDuration < 280 && Math.abs(dragDelta) > 20) {
-      const closestCenter = currentX + cards[closestIdx].offsetLeft + cards[closestIdx].offsetWidth / 2;
-      if (dragDelta < 0 && closestCenter >= viewportCenter - 20) {
-        targetIdx = Math.min(cards.length - 1, closestIdx + 1);
-      } else if (dragDelta > 0 && closestCenter <= viewportCenter + 20) {
-        targetIdx = Math.max(0, closestIdx - 1);
-      }
+  let startCardIdx = 0;
+
+  function snapToCard(dragDelta, dragDuration) {
+    const cards = Array.from(track.children);
+    if (!cards.length || Math.abs(dragDelta) < 15) return;
+
+    const viewportCenter = carousel.clientWidth / 2;
+    let targetIdx;
+    if (dragDuration < 320 && Math.abs(dragDelta) >= 45) {
+      targetIdx = dragDelta < 0
+        ? Math.min(cards.length - 1, startCardIdx + 1)
+        : Math.max(0, startCardIdx - 1);
+    } else {
+      targetIdx = getClosestCardIndex();
     }
 
     const targetCard = cards[targetIdx];
     const centeredX = viewportCenter - (targetCard.offsetLeft + targetCard.offsetWidth / 2);
-    const snappedX = normalizeX(centeredX);
 
-    autoX = snappedX;
+    autoX = centeredX;
     clearTimeout(snapTimeout);
     track.style.transition = 'transform 0.38s cubic-bezier(0.25, 0.8, 0.25, 1)';
-    setTranslate(snappedX);
-    snapTimeout = setTimeout(() => { track.style.transition = 'none'; }, 390);
+    setTranslate(centeredX);
+    snapTimeout = setTimeout(() => {
+      track.style.transition = 'none';
+      const nx = normalizeX(currentX);
+      if (nx !== currentX) {
+        autoX = nx;
+        setTranslate(nx);
+      }
+    }, 390);
   }
 
   // ── DRAG (mouse) ────────────────────────
@@ -482,6 +494,7 @@ function initCarousel() {
     lastDragDelta = 0;
     clearTimeout(snapTimeout);
     track.style.transition = 'none';
+    startCardIdx = getClosestCardIndex();
     carousel.classList.add('is-dragging');
     pauseAuto();
     e.preventDefault();
@@ -498,9 +511,11 @@ function initCarousel() {
       if (tx > -total * 0.5) {
         tx -= total;
         dragStartScroll -= total;
+        if (shouldLoop) startCardIdx += originalCards.length;
       } else if (tx < -total * 1.5) {
         tx += total;
         dragStartScroll += total;
+        if (shouldLoop) startCardIdx -= originalCards.length;
       }
     }
 
@@ -531,6 +546,7 @@ function initCarousel() {
     lastDragDelta = 0;
     clearTimeout(snapTimeout);
     track.style.transition = 'none';
+    startCardIdx = getClosestCardIndex();
     pauseAuto();
   }, { passive: true });
 
@@ -539,8 +555,8 @@ function initCarousel() {
     const dx = e.touches[0].clientX - dragStartX;
     const dy = e.touches[0].clientY - touchDragStartY;
 
-    if (!touchMode && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
-      touchMode = Math.abs(dx) >= Math.abs(dy) ? 'h' : 'v';
+    if (!touchMode && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+      touchMode = Math.abs(dx) > Math.abs(dy) * 1.15 ? 'h' : 'v';
     }
     if (touchMode === 'v') return;
     if (touchMode === 'h') e.preventDefault();
@@ -553,9 +569,11 @@ function initCarousel() {
       if (tx > -total * 0.5) {
         tx -= total;
         dragStartScroll -= total;
+        if (shouldLoop) startCardIdx += originalCards.length;
       } else if (tx < -total * 1.5) {
         tx += total;
         dragStartScroll += total;
+        if (shouldLoop) startCardIdx -= originalCards.length;
       }
     }
 
