@@ -1778,16 +1778,12 @@ textarea::placeholder {
     bottom: 16%;
   }
 
-  /* Hero */
+  /* Hero (tablet tetap 2 kolom sejajar) */
   .hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1.15fr 0.85fr;
     padding-top: calc(var(--header-h) + 1rem);
-    padding-bottom: var(--space-xl);
-    gap: var(--space-lg);
-  }
-
-  .hero__visual {
-    order: -1;
+    padding-bottom: var(--space-lg);
+    gap: var(--space-md);
   }
 
   .hero__scroll-hint {
@@ -1799,7 +1795,22 @@ textarea::placeholder {
   }
 
   .about__right {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  .about__card-wrap {
+    margin-left: 0;
+  }
+
+  .nav {
     display: none;
+  }
+
+  .hamburger {
+    display: flex;
   }
 
   .services__grid {
@@ -1864,24 +1875,67 @@ textarea::placeholder {
   }
 
   /* Hero & others */
-  .nav {
-    display: none;
-  }
-
-  .hamburger {
-    display: flex;
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-top: calc(var(--header-h) + 0.75rem);
+    padding-bottom: var(--space-md);
+    gap: 1.25rem;
   }
 
   .hero__heading {
-    font-size: 2.4rem;
+    font-size: 2rem;
+  }
+
+  .hero__sub {
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .hero__actions {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .hero__actions .btn {
+    padding: 0.55rem 1.15rem;
+    font-size: 0.8rem;
   }
 
   .hero__stats {
-    gap: var(--space-sm);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .stat__divider {
+    display: none;
   }
 
   .stat__num {
-    font-size: 1.4rem;
+    font-size: 1.2rem;
+  }
+
+  .stat__num::after,
+  .stat__num--no-plus::before {
+    font-size: 0.9rem;
+  }
+
+  .stat__label {
+    font-size: 0.62rem;
+    line-height: 1.25;
+  }
+
+  .terminal__bar {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .terminal__body {
+    padding: 0.75rem;
+    font-size: 0.68rem;
+    line-height: 1.5;
+    min-height: auto;
   }
 
   .section-heading {
@@ -1890,6 +1944,10 @@ textarea::placeholder {
 
   .proj-card {
     width: 280px;
+  }
+
+  .service-card {
+    padding: 1.25rem;
   }
 }
 
@@ -2027,6 +2085,31 @@ textarea::placeholder {
 
 @media (max-width: 600px) {
   .github-tracker {
-    padding: 1rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .github-tracker__header {
+    font-size: 0.72rem;
+    gap: 0.35rem 0.75rem;
+  }
+
+  .github-tracker__stats {
+    gap: 0.75rem;
+  }
+
+  .github-tracker__footer {
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
+
+  .cursor,
+  .cursor-trail {
+    display: none !important;
   }
 }

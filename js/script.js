@@ -669,6 +669,9 @@ if (contactForm) {
 
   let isSnapping = false;
   let snapTimer = null;
+  let touchStartY = 0;
+  let touchStartX = 0;
+  let ignoreTouch = false;
 
   function getCurrentSectionIndex() {
     const marker = window.scrollY + window.innerHeight * 0.35;
@@ -679,33 +682,21 @@ if (contactForm) {
     return idx;
   }
 
-  window.addEventListener('wheel', e => {
-    if (window.innerWidth <= 768) return;
-    if (e.ctrlKey || e.metaKey) return;
-    if (mobileMenu && mobileMenu.classList.contains('open')) return;
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    if (Math.abs(e.deltaY) < 8) return;
+  function trySnap(dir) {
+    if (isSnapping) return true;
 
-    if (isSnapping) {
-      e.preventDefault();
-      return;
-    }
-
-    const dir = e.deltaY > 0 ? 1 : -1;
     const currentIdx = getCurrentSectionIndex();
     const currentEl = snapSections[currentIdx];
     const rect = currentEl.getBoundingClientRect();
 
     // Biarkan scroll normal jika bagian bawah/atas section masih di luar layar
-    if (dir > 0 && rect.bottom > window.innerHeight + 24) return;
-    if (dir < 0 && rect.top < -24) return;
+    if (dir > 0 && rect.bottom > window.innerHeight + 24) return false;
+    if (dir < 0 && rect.top < -24) return false;
 
     const targetIdx = currentIdx + dir;
-    if (targetIdx < 0 || targetIdx >= snapSections.length) return;
+    if (targetIdx < 0 || targetIdx >= snapSections.length) return false;
 
-    e.preventDefault();
     isSnapping = true;
-
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const targetTop = Math.min(snapSections[targetIdx].offsetTop, maxScroll);
 
@@ -715,7 +706,40 @@ if (contactForm) {
     snapTimer = setTimeout(() => {
       isSnapping = false;
     }, 450);
+    return true;
+  }
+
+  window.addEventListener('wheel', e => {
+    if (e.ctrlKey || e.metaKey) return;
+    if (mobileMenu && mobileMenu.classList.contains('open')) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (Math.abs(e.deltaY) < 8) return;
+
+    const dir = e.deltaY > 0 ? 1 : -1;
+    if (trySnap(dir)) e.preventDefault();
   }, { passive: false });
+
+  window.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) { ignoreTouch = true; return; }
+    if (mobileMenu && mobileMenu.classList.contains('open')) { ignoreTouch = true; return; }
+    // Jangan ganggu swipe horizontal pada carousel / grafik GitHub
+    if (e.target.closest('.carousel, .github-tracker__graph-wrap')) {
+      ignoreTouch = true;
+      return;
+    }
+    ignoreTouch = false;
+    touchStartY = e.touches[0].clientY;
+    touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+
+  window.addEventListener('touchend', e => {
+    if (ignoreTouch || !e.changedTouches.length) return;
+    const dy = touchStartY - e.changedTouches[0].clientY;
+    const dx = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(dy) < 40 || Math.abs(dx) > Math.abs(dy)) return;
+
+    trySnap(dy > 0 ? 1 : -1);
+  }, { passive: true });
 })();
 
 /* ── 11. GITHUB ACTIVITY TRACKER ────────── */
