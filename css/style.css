@@ -2173,16 +2173,73 @@ textarea::placeholder {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-top: calc(var(--header-h) + 0.5rem) !important;
-    padding-bottom: 4.5rem !important;
+    padding-top: calc(var(--header-h) + clamp(0.3rem, 1svh, 0.65rem)) !important;
+    padding-bottom: clamp(4.3rem, 8.5svh, 4.9rem) !important;
   }
 
   .portfolio .section-header {
-    margin-bottom: 0.75rem;
+    margin-bottom: clamp(0.45rem, 1.2svh, 0.85rem);
+  }
+
+  .portfolio .section-label {
+    margin-bottom: clamp(0.2rem, 0.5svh, 0.4rem);
+  }
+
+  .portfolio .section-heading {
+    font-size: clamp(1.25rem, 3.8vw, 1.55rem);
+    margin-bottom: clamp(0.2rem, 0.5svh, 0.35rem);
+  }
+
+  .portfolio .section-sub {
+    font-size: clamp(0.74rem, 2vw, 0.84rem);
+    margin-bottom: clamp(0.25rem, 0.6svh, 0.45rem);
   }
 
   .carousel {
-    padding-block: 0.5rem;
+    padding-block: clamp(0.3rem, 0.8svh, 0.6rem);
+  }
+
+  .carousel__track {
+    gap: clamp(0.65rem, 2vw, 1rem);
+    padding-inline: var(--space-sm);
+  }
+
+  .proj-card {
+    width: clamp(235px, 72vw, 280px);
+  }
+
+  .proj-card__img {
+    height: clamp(120px, 18svh, 165px);
+  }
+
+  .proj-card__body {
+    padding: clamp(0.75rem, 1.8svh, 1.1rem);
+  }
+
+  .proj-card__title {
+    font-size: clamp(0.9rem, 2.5vw, 1.02rem);
+    margin-bottom: 0.25rem;
+  }
+
+  .proj-card__desc {
+    font-size: clamp(0.72rem, 2vw, 0.8rem);
+    line-height: 1.4;
+    margin-bottom: clamp(0.45rem, 1svh, 0.7rem);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .carousel__controls {
+    padding-inline: var(--space-sm);
+    margin-top: clamp(0.35rem, 1svh, 0.65rem);
+  }
+
+  .carousel__btn {
+    width: 34px;
+    height: 34px;
+    font-size: 0.9rem;
   }
 
   .footer {
