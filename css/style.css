@@ -2243,23 +2243,83 @@ textarea::placeholder {
     font-size: 0.9rem;
   }
 
+  /* Contact / Footer mobile fleksibel */
   .footer {
     min-height: 100vh;
     min-height: 100svh;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-top: calc(var(--header-h) + 0.5rem) !important;
-    padding-bottom: 4.75rem !important;
+    padding-top: calc(var(--header-h) + clamp(0.25rem, 0.8svh, 0.6rem)) !important;
+    padding-bottom: clamp(4.3rem, 8.5svh, 4.9rem) !important;
   }
 
   .footer__grid {
-    gap: 1.25rem;
+    gap: clamp(0.65rem, 1.6svh, 1.1rem);
+    margin-bottom: clamp(0.65rem, 1.5svh, 1rem);
+  }
+
+  .footer__left .section-label {
+    margin-bottom: clamp(0.2rem, 0.5svh, 0.35rem);
+  }
+
+  .footer__heading {
+    font-size: clamp(1.3rem, 4vw, 1.65rem);
+    margin-bottom: clamp(0.25rem, 0.6svh, 0.45rem);
+  }
+
+  .footer__body {
+    font-size: clamp(0.74rem, 2vw, 0.84rem);
+    line-height: 1.45;
+    margin-bottom: clamp(0.45rem, 1.1svh, 0.75rem);
+  }
+
+  .footer__socials {
+    gap: 1rem;
+  }
+
+  .contact-form {
+    gap: clamp(0.45rem, 1.1svh, 0.75rem);
+  }
+
+  .form-field {
+    gap: 3px;
+  }
+
+  .form-field label {
+    font-size: clamp(0.68rem, 1.8vw, 0.74rem);
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    font-size: clamp(0.78rem, 2vw, 0.85rem);
+    padding: clamp(0.45rem, 1svh, 0.6rem) 0.8rem;
+  }
+
+  .contact-form textarea {
+    height: clamp(62px, 8.5svh, 84px);
+    min-height: 58px;
+  }
+
+  .form-field--checkbox label {
+    font-size: clamp(0.68rem, 1.8vw, 0.75rem);
+  }
+
+  .contact-form .btn {
+    padding: clamp(0.5rem, 1.1svh, 0.65rem) 1rem;
+    font-size: clamp(0.78rem, 2vw, 0.85rem);
+  }
+
+  .form-success {
+    min-height: 0.9em;
+    font-size: 0.72rem;
   }
 
   .footer__bottom {
-    margin-top: 1.25rem;
-    padding-top: 0.85rem;
+    margin-top: 0;
+    padding-top: clamp(0.5rem, 1.2svh, 0.75rem);
+    font-size: clamp(0.6rem, 1.6vw, 0.68rem);
+    gap: 4px;
   }
 }
 
