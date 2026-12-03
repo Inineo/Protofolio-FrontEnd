@@ -91,8 +91,8 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 /* ── 2b. ACTIVE NAV LINK (section tracking) ─ */
-const navLinks = document.querySelectorAll('.nav__link');
-const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav__link, .mobile-bottom-nav__link');
+const sections = document.querySelectorAll('section[id], footer[id]');
 
 const navObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
@@ -104,7 +104,7 @@ const navObserver = new IntersectionObserver(entries => {
       });
     }
   });
-}, { threshold: 0.4 });
+}, { rootMargin: '-25% 0px -45% 0px', threshold: 0 });
 
 sections.forEach(sec => navObserver.observe(sec));
 
@@ -688,9 +688,10 @@ if (contactForm) {
     const currentIdx = getCurrentSectionIndex();
     const currentEl = snapSections[currentIdx];
     const rect = currentEl.getBoundingClientRect();
+    const bottomNavH = window.innerWidth <= 900 ? 64 : 0;
 
     // Biarkan scroll normal jika bagian bawah/atas section masih di luar layar
-    if (dir > 0 && rect.bottom > window.innerHeight + 24) return false;
+    if (dir > 0 && rect.bottom > (window.innerHeight - bottomNavH) + 16) return false;
     if (dir < 0 && rect.top < -24) return false;
 
     const targetIdx = currentIdx + dir;
@@ -722,8 +723,8 @@ if (contactForm) {
   window.addEventListener('touchstart', e => {
     if (e.touches.length !== 1) { ignoreTouch = true; return; }
     if (mobileMenu && mobileMenu.classList.contains('open')) { ignoreTouch = true; return; }
-    // Jangan ganggu swipe horizontal pada carousel / grafik GitHub
-    if (e.target.closest('.carousel, .github-tracker__graph-wrap')) {
+    // Jangan ganggu swipe horizontal pada carousel / grafik GitHub / services
+    if (e.target.closest('.carousel, .github-tracker__graph-wrap, .services__grid')) {
       ignoreTouch = true;
       return;
     }

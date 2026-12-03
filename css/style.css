@@ -1810,7 +1810,54 @@ textarea::placeholder {
   }
 
   .hamburger {
+    display: none;
+  }
+
+  body {
+    padding-bottom: 64px;
+  }
+
+  .mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 950;
+    background: rgba(13, 17, 23, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--clr-border);
+    padding: 0.4rem 0.25rem calc(0.4rem + env(safe-area-inset-bottom));
+  }
+
+  .mobile-bottom-nav__link {
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    padding: 0.3rem 0.15rem;
+    color: var(--clr-grey-light);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .mobile-bottom-nav__link svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .mobile-bottom-nav__link.active {
+    color: var(--clr-yellow);
+  }
+
+  .mobile-bottom-nav__link.active svg {
+    filter: drop-shadow(0 0 6px rgba(245, 197, 24, 0.45));
   }
 
   .services__grid {
@@ -1946,19 +1993,98 @@ textarea::placeholder {
     width: 280px;
   }
 
+  /* Services mobile 2x2 padat */
+  .services {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block-start: calc(var(--header-h) + 0.5rem) !important;
+    padding-block-end: 4.75rem !important;
+  }
+
+  .services .section-header {
+    margin-bottom: 1rem;
+  }
+
+  .services .section-label {
+    margin-bottom: 0.45rem;
+  }
+
+  .services .section-heading {
+    font-size: 1.45rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .services .section-sub {
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  .services__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+
   .service-card {
-    padding: 1.25rem;
+    padding: 0.9rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .service-card__icon {
+    width: 26px;
+    height: 26px;
+    margin-bottom: 0.45rem;
+  }
+
+  .service-card__title {
+    font-size: 0.86rem;
+    line-height: 1.25;
+    margin-bottom: 0.35rem;
+  }
+
+  .service-card__desc {
+    font-size: 0.72rem;
+    line-height: 1.4;
+    margin-bottom: 0.55rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .service-card__tags {
+    gap: 4px;
+    margin-top: auto;
+  }
+
+  .service-card__tags span {
+    font-size: 0.56rem;
+    padding: 2px 6px;
+  }
+
+  .service-card__tags span:nth-child(n+5) {
+    display: none;
+  }
+
+  .service-card__num {
+    top: 0.55rem;
+    right: 0.65rem;
+    font-size: 1.15rem;
   }
 
   /* About mobile compact */
   .about {
     min-height: auto;
-    padding-top: calc(var(--header-h) + 1rem) !important;
-    padding-bottom: var(--space-md) !important;
+    padding-top: calc(var(--header-h) + 0.5rem) !important;
+    padding-bottom: 5rem !important;
   }
 
   .about__grid {
-    gap: 1.25rem;
+    gap: 0.85rem;
   }
 
   .about__right {
@@ -1975,8 +2101,8 @@ textarea::placeholder {
     grid-template-columns: auto 1fr;
     align-items: center;
     text-align: left;
-    padding: 0.9rem 1rem;
-    gap: 0.5rem 0.9rem;
+    padding: 0.7rem 0.85rem;
+    gap: 0.35rem 0.75rem;
   }
 
   .about__avatar {
@@ -1984,40 +2110,45 @@ textarea::placeholder {
   }
 
   .pas-foto {
-    width: 76px;
-    height: 96px;
+    width: 64px;
+    height: 80px;
     aspect-ratio: auto;
   }
 
   .about__card-badges {
     grid-column: 2;
     justify-content: flex-start;
-    gap: 0.4rem;
+    gap: 0.35rem;
   }
 
   .about__card-badges .badge {
-    font-size: 0.65rem;
-    padding: 0.25rem 0.5rem;
+    font-size: 0.62rem;
+    padding: 0.2rem 0.45rem;
+  }
+
+  .about .section-label {
+    margin-bottom: 0.35rem;
   }
 
   .about .section-heading {
-    font-size: 1.45rem;
-    margin-bottom: 0.65rem;
+    font-size: 1.3rem;
+    margin-bottom: 0.45rem;
   }
 
   .about__body {
-    font-size: 0.84rem;
-    line-height: 1.5;
-    margin-bottom: 0.65rem;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    margin-bottom: 0.5rem;
   }
 
   .github-tracker {
-    margin-top: 1rem;
+    margin-top: 0.65rem;
   }
 }
 
 @media (min-width: 901px) {
-  .mobile-menu {
+  .mobile-menu,
+  .mobile-bottom-nav {
     display: none;
   }
 }
@@ -2150,37 +2281,37 @@ textarea::placeholder {
 
 @media (max-width: 600px) {
   .github-tracker {
-    padding: 0.65rem 0.85rem;
+    padding: 0.55rem 0.75rem;
   }
 
   .github-tracker__header {
-    font-size: 0.68rem;
-    gap: 0.25rem 0.6rem;
-    margin-bottom: 0.35rem;
+    font-size: 0.66rem;
+    gap: 0.2rem 0.5rem;
+    margin-bottom: 0.3rem;
   }
 
   .github-tracker__stats {
-    gap: 0.65rem;
+    gap: 0.6rem;
   }
 
   .github-tracker__graph {
-    grid-auto-columns: 7px;
-    grid-template-rows: repeat(7, 7px);
+    grid-auto-columns: 6px;
+    grid-template-rows: repeat(7, 6px);
     gap: 2px;
   }
 
   .gh-day,
   .github-tracker__legend i {
-    width: 7px;
-    height: 7px;
-    min-width: 7px;
+    width: 6px;
+    height: 6px;
+    min-width: 6px;
   }
 
   .github-tracker__footer {
     flex-wrap: wrap;
-    gap: 0.3rem 0.6rem;
-    margin-top: 0.35rem;
-    font-size: 0.62rem;
+    gap: 0.25rem 0.5rem;
+    margin-top: 0.25rem;
+    font-size: 0.6rem;
   }
 }
 
