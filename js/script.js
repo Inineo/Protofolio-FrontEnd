@@ -299,7 +299,7 @@ function initCarousel() {
   if (!carousel || !track || track.children.length === 0) return;
 
   const originalCards = Array.from(track.children);
-  const shouldLoop = originalCards.length > 2;
+  const shouldLoop = originalCards.length >= 2;
 
   if (shouldLoop) {
     // Clone cards for both sides to ensure seamless drag in both directions
@@ -454,30 +454,37 @@ function initCarousel() {
 
   let startCardIdx = 0;
 
-  function snapToCard(dragDelta) {
+  function wrapIntoMiddle(idx) {
+    if (!shouldLoop || cachedTotalWidth <= 0) return idx;
+    const n = originalCards.length;
+    let wrapped = idx;
+    let shift = 0;
+    while (wrapped < n) {
+      wrapped += n;
+      shift -= cachedTotalWidth;
+    }
+    while (wrapped >= n * 2) {
+      wrapped -= n;
+      shift += cachedTotalWidth;
+    }
+    if (shift !== 0) {
+      track.style.transition = 'none';
+      setTranslate(currentX + shift);
+      track.offsetHeight; // force reflow before transition
+    }
+    return wrapped;
+  }
+
+  function animateToCardIndex(targetIdx, durationMs = 360) {
     const cards = Array.from(track.children);
     if (!cards.length) return;
-
-    const viewportCenter = carousel.clientWidth / 2;
-    const cardW = cachedCardWidth > 0 ? cachedCardWidth : 280;
-    let targetIdx;
-
-    if (Math.abs(dragDelta) < 25) {
-      targetIdx = startCardIdx;
-    } else if (Math.abs(dragDelta) < cardW * 0.9) {
-      targetIdx = dragDelta < 0
-        ? Math.min(cards.length - 1, startCardIdx + 1)
-        : Math.max(0, startCardIdx - 1);
-    } else {
-      targetIdx = getClosestCardIndex();
-    }
-
-    const targetCard = cards[targetIdx];
-    const centeredX = viewportCenter - (targetCard.offsetLeft + targetCard.offsetWidth / 2);
+    const clampedIdx = Math.max(0, Math.min(cards.length - 1, targetIdx));
+    const targetCard = cards[clampedIdx];
+    const centeredX = (carousel.clientWidth / 2) - (targetCard.offsetLeft + targetCard.offsetWidth / 2);
 
     autoX = centeredX;
     clearTimeout(snapTimeout);
-    track.style.transition = 'transform 0.36s cubic-bezier(0.25, 0.8, 0.25, 1)';
+    track.style.transition = `transform ${durationMs}ms cubic-bezier(0.25, 0.8, 0.25, 1)`;
     setTranslate(centeredX);
     snapTimeout = setTimeout(() => {
       track.style.transition = 'none';
@@ -486,7 +493,27 @@ function initCarousel() {
         autoX = nx;
         setTranslate(nx);
       }
-    }, 370);
+    }, durationMs + 15);
+  }
+
+  function snapToCard(dragDelta) {
+    const cards = Array.from(track.children);
+    if (!cards.length) return;
+
+    const cardW = cachedCardWidth > 0 ? cachedCardWidth : 280;
+    const threshold = window.innerWidth <= 640 ? 14 : 22;
+    let targetIdx;
+
+    if (Math.abs(dragDelta) < threshold) {
+      targetIdx = startCardIdx;
+    } else if (Math.abs(dragDelta) < cardW * 0.9) {
+      const baseIdx = wrapIntoMiddle(startCardIdx);
+      targetIdx = baseIdx + (dragDelta < 0 ? 1 : -1);
+    } else {
+      targetIdx = wrapIntoMiddle(getClosestCardIndex());
+    }
+
+    animateToCardIndex(targetIdx, 360);
   }
 
   // ── DRAG (mouse) ────────────────────────
@@ -557,8 +584,8 @@ function initCarousel() {
     const rawDx = e.touches[0].clientX - dragStartX;
     const rawDy = e.touches[0].clientY - touchDragStartY;
 
-    if (!touchMode && (Math.abs(rawDx) > 10 || Math.abs(rawDy) > 10)) {
-      if (Math.abs(rawDx) > Math.abs(rawDy) * 1.15) {
+    if (!touchMode && (Math.abs(rawDx) > 6 || Math.abs(rawDy) > 6)) {
+      if (Math.abs(rawDx) >= Math.abs(rawDy)) {
         touchMode = 'h';
         dragStartX = e.touches[0].clientX;
       } else {
@@ -607,23 +634,8 @@ function initCarousel() {
     const cards = Array.from(track.children);
     if (!cards.length) return;
     pauseAuto();
-    startCardIdx = getClosestCardIndex();
-    const targetIdx = Math.max(0, Math.min(cards.length - 1, startCardIdx + dir));
-    const targetCard = cards[targetIdx];
-    const centeredX = (carousel.clientWidth / 2) - (targetCard.offsetLeft + targetCard.offsetWidth / 2);
-
-    autoX = centeredX;
-    clearTimeout(snapTimeout);
-    track.style.transition = 'transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1)';
-    setTranslate(centeredX);
-    snapTimeout = setTimeout(() => {
-      track.style.transition = 'none';
-      const nx = normalizeX(currentX);
-      if (nx !== currentX) {
-        autoX = nx;
-        setTranslate(nx);
-      }
-    }, 410);
+    const baseIdx = wrapIntoMiddle(getClosestCardIndex());
+    animateToCardIndex(baseIdx + dir, 400);
     scheduleResume();
   }
 
