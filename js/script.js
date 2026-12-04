@@ -540,11 +540,17 @@ function initCarousel() {
     setTranslate(tx);
   });
 
-  window.addEventListener('mouseup', () => {
+  window.addEventListener('mouseup', e => {
     if (!isDragging) return;
     isDragging = false;
     carousel.classList.remove('is-dragging');
-    snapByDirection(lastDragDelta);
+    if (window.innerWidth > 900 && Math.abs(lastDragDelta) < 6 && !e.target.closest('a')) {
+      const clickedCard = e.target.closest('.proj-card');
+      if (clickedCard) {
+        const idx = Array.from(track.children).indexOf(clickedCard);
+        if (idx !== -1) animateToCardIndex(wrapIntoMiddle(idx), 380);
+      }
+    }
     scheduleResume();
   });
 
