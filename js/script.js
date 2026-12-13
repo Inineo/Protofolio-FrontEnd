@@ -1014,9 +1014,12 @@ if (contactForm) {
     '#contact': { expr: 'happy', text: 'Punya ide seru? Kirim pesan langsung ke saya!' }
   };
 
-  const PHOTO_HINTS = [
+  const ELEMENT_HINTS = [
     { selector: '.splash__photo', expr: 'cool', text: 'Keren kan vector saya?' },
-    { selector: '.pas-foto', expr: 'happy', text: 'Ganteng kan saya?' }
+    { selector: '.pas-foto', expr: 'happy', text: 'Ganteng kan saya?' },
+    { selector: '#hero .terminal', expr: 'cool', text: 'Ini terminal saya — lagi cek stack dan status sistem.' },
+    { selector: '#hero .hero__actions .btn--primary', expr: 'thumbsup', text: 'Klik aja kalau mau langsung lihat karya saya!' },
+    { selector: '#hero .hero__actions .btn--ghost', expr: 'happy', text: 'Yuk ngobrol! Ceritain aja ide proyek kamu.' }
   ];
 
   let currentSection = 'splash';
@@ -1167,7 +1170,7 @@ if (contactForm) {
     if (hint) bindHoverHint(link, hint.expr, hint.text);
   });
 
-  PHOTO_HINTS.forEach(({ selector, expr, text }) => {
+  ELEMENT_HINTS.forEach(({ selector, expr, text }) => {
     bindHoverHint(document.querySelector(selector), expr, text);
   });
 
