@@ -974,7 +974,10 @@ if (contactForm) {
 
   const EXPRESSIONS = [
     'idle', 'happy', 'surprised', 'cool', 'angry',
-    'sad', 'thumbsup', 'talking', 'thinking', 'research'
+    'sad', 'thumbsup', 'talking', 'thinking', 'research',
+    'curious', 'ponder', 'wonder', 'idea', 'confused',
+    'focused', 'zen', 'bored', 'question', 'excited',
+    'shocked', 'grumpy', 'stressed', 'chill', 'peace', 'meh'
   ];
 
   const IDLE_SEQUENCE = [
@@ -1041,6 +1044,11 @@ if (contactForm) {
     services: [
       { expr: 'talking', text: 'Ini daftar layanan yang saya kerjakan.', holdMs: 1300 },
       { expr: 'thumbsup', text: 'Arahkan kursor ke tiap kartu buat detailnya!', holdMs: 1800 }
+    ],
+    portfolio: [
+      { expr: 'talking', text: 'Ini bagian creation — karya-karya pilihan saya.', holdMs: 1400 },
+      { expr: 'cool', text: 'Geser atau klik kartunya buat lihat detailnya!', holdMs: 1800 },
+      { expr: 'peace', text: 'Ada proyek lainnya juga di tombol atas!', holdMs: 1800 }
     ]
   };
 
