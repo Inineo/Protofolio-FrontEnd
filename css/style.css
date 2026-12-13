@@ -1621,7 +1621,7 @@ body:hover .cursor {
 .social-link {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--clr-grey);
+  color: var(--clr-blue);
   letter-spacing: 0.06em;
   transition: color 0.2s;
   position: relative;
@@ -1632,10 +1632,10 @@ body:hover .cursor {
   position: absolute;
   bottom: -2px;
   left: 0;
-  width: 0;
+  width: 100%;
   height: 1px;
-  background: var(--clr-yellow);
-  transition: width 0.3s;
+  background: var(--clr-blue);
+  transition: background 0.2s;
 }
 
 .social-link:hover {
@@ -1643,7 +1643,7 @@ body:hover .cursor {
 }
 
 .social-link:hover::after {
-  width: 100%;
+  background: var(--clr-yellow);
 }
 
 /* Contact form */

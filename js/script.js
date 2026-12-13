@@ -1029,7 +1029,15 @@ if (contactForm) {
     { selector: '#services .service-card:nth-child(1)', expr: 'cool', text: 'Bangun web dari tampilan sampai API & database!' },
     { selector: '#services .service-card:nth-child(2)', expr: 'research', text: 'Integrasi AI, chatbot, RAG, sampai AI agent!' },
     { selector: '#services .service-card:nth-child(3)', expr: 'happy', text: 'Desain antarmuka yang estetik dan nyaman dipakai.' },
-    { selector: '#services .service-card:nth-child(4)', expr: 'thumbsup', text: 'Rancang blueprint sistem, ERD, sampai alur agile!' }
+    { selector: '#services .service-card:nth-child(4)', expr: 'thumbsup', text: 'Rancang blueprint sistem, ERD, sampai alur agile!' },
+    { selector: '.portfolio__more-link', expr: 'excited', text: 'Masih banyak proyek lain di halaman ini — yuk cek!' },
+    { selector: '#contactName', expr: 'happy', text: 'Boleh kenalan? Tulis nama lengkap kamu di sini!' },
+    { selector: '#email', expr: 'talking', text: 'Masukkan email aktif kamu biar saya bisa balas!' },
+    { selector: '#message', expr: 'idea', text: 'Ceritain aja ide atau proyek yang mau kita bahas!' },
+    { selector: '#contact .form-field--checkbox', expr: 'peace', text: 'Centang kalau mau dapat update proyek terbaru saya!' },
+    { selector: '#contact #submitBtn', expr: 'thumbsup', text: 'Klik ini buat langsung kirim pesan ke saya!' },
+    { selector: '#contact .footer__socials a[href*="github"]', expr: 'cool', text: 'Cek juga repo dan kode saya di GitHub!' },
+    { selector: '#contact .footer__socials a[href*="linkedin"]', expr: 'peace', text: 'Yuk terhubung di LinkedIn juga!' }
   ];
 
   const SECTION_INTROS = {
@@ -1050,6 +1058,10 @@ if (contactForm) {
       { expr: 'talking', text: 'Ini bagian creation — karya-karya pilihan saya.', holdMs: 1400 },
       { expr: 'cool', text: 'Geser atau klik kartunya buat lihat detailnya!', holdMs: 1800 },
       { expr: 'peace', text: 'Ada proyek lainnya juga di tombol atas!', holdMs: 1800 }
+    ],
+    contact: [
+      { expr: 'talking', text: 'Ini bagian contact — tempat kita mulai ngobrol.', holdMs: 1400 },
+      { expr: 'happy', text: 'Kirim pesan aja, biasanya saya balas dalam 24 jam!', holdMs: 2000 }
     ]
   };
 
