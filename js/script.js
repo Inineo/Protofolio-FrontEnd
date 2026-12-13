@@ -1014,10 +1014,15 @@ if (contactForm) {
     '#contact': { expr: 'happy', text: 'Punya ide seru? Kirim pesan langsung ke saya!' }
   };
 
+  const PHOTO_HINTS = [
+    { selector: '.splash__photo', expr: 'cool', text: 'Keren kan vector saya?' },
+    { selector: '.pas-foto', expr: 'happy', text: 'Ganteng kan saya?' }
+  ];
+
   let currentSection = 'splash';
   let isHovering = false;
-  let isHoveringNav = false;
-  let navLeaveTimer = null;
+  let isHoveringTarget = false;
+  let targetLeaveTimer = null;
   let clickIndex = -1;
   let resetClickTimer = null;
   let idleTimer = null;
@@ -1121,7 +1126,7 @@ if (contactForm) {
   }
 
   function syncExpression() {
-    if (introActive || isHoveringNav) return;
+    if (introActive || isHoveringTarget) return;
     const base = SECTION_MAP[currentSection] || 'idle';
     if (clickIndex >= 0) {
       applyExpression(EXPRESSIONS[clickIndex]);
@@ -1134,30 +1139,36 @@ if (contactForm) {
     applyExpression(base);
   }
 
-  document.querySelectorAll('#nav .nav__link').forEach(link => {
-    const href = link.getAttribute('href');
-    const hint = NAV_HINTS[href];
-    if (!hint) return;
-
-    link.addEventListener('mouseenter', () => {
-      clearTimeout(navLeaveTimer);
-      isHoveringNav = true;
+  function bindHoverHint(el, expr, text) {
+    if (!el) return;
+    el.addEventListener('mouseenter', () => {
+      clearTimeout(targetLeaveTimer);
+      isHoveringTarget = true;
       if (introActive) {
         introActive = false;
         clearIntroTimers();
       }
-      applyExpression(hint.expr);
-      showBubble(hint.text, 0);
+      applyExpression(expr);
+      showBubble(text, 0);
     });
 
-    link.addEventListener('mouseleave', () => {
-      clearTimeout(navLeaveTimer);
-      navLeaveTimer = setTimeout(() => {
-        isHoveringNav = false;
+    el.addEventListener('mouseleave', () => {
+      clearTimeout(targetLeaveTimer);
+      targetLeaveTimer = setTimeout(() => {
+        isHoveringTarget = false;
         hideBubble();
         syncExpression();
       }, 140);
     });
+  }
+
+  document.querySelectorAll('#nav .nav__link').forEach(link => {
+    const hint = NAV_HINTS[link.getAttribute('href')];
+    if (hint) bindHoverHint(link, hint.expr, hint.text);
+  });
+
+  PHOTO_HINTS.forEach(({ selector, expr, text }) => {
+    bindHoverHint(document.querySelector(selector), expr, text);
   });
 
   window.setGuideSection = (sectionId) => {
