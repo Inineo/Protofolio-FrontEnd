@@ -2561,19 +2561,19 @@ textarea::placeholder {
 
 .guide-bubble {
   position: absolute;
-  left: 78%;
-  bottom: 72%;
+  left: 96%;
+  bottom: 22%;
   width: max-content;
-  min-width: 190px;
-  max-width: 265px;
-  padding: 0.65rem 0.85rem;
+  min-width: 140px;
+  max-width: 210px;
+  padding: 0.5rem 0.72rem;
   background: rgba(13, 18, 30, 0.96);
   border: 1.5px solid var(--clr-blue);
   border-radius: 10px 10px 10px 2px;
   color: var(--clr-white);
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  line-height: 1.45;
+  font-size: 0.72rem;
+  line-height: 1.4;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 14px rgba(59, 130, 246, 0.18);
   pointer-events: none;
   opacity: 0;
@@ -2585,12 +2585,12 @@ textarea::placeholder {
 .guide-bubble::after {
   content: '';
   position: absolute;
-  left: 10px;
-  bottom: -7px;
+  left: -6px;
+  bottom: 12px;
   width: 10px;
   height: 10px;
   background: rgba(13, 18, 30, 0.96);
-  border-right: 1.5px solid var(--clr-blue);
+  border-left: 1.5px solid var(--clr-blue);
   border-bottom: 1.5px solid var(--clr-blue);
   transform: rotate(45deg);
 }
@@ -2609,11 +2609,11 @@ textarea::placeholder {
   }
 
   .guide-bubble {
-    left: 72%;
-    bottom: 78%;
-    min-width: 160px;
-    max-width: min(220px, calc(100vw - 115px));
-    padding: 0.5rem 0.7rem;
-    font-size: 0.68rem;
+    left: 92%;
+    bottom: 24%;
+    min-width: 130px;
+    max-width: min(195px, calc(100vw - 125px));
+    padding: 0.45rem 0.65rem;
+    font-size: 0.66rem;
   }
 }
