@@ -1206,6 +1206,66 @@ if (contactForm) {
     bindHoverHint(document.querySelector(selector), expr, text);
   });
 
+  // Random expression + response when hovering or clicking project cards
+  const track = document.getElementById('carouselTrack');
+  if (track) {
+    const CARD_REACTIONS = [
+      { expr: 'cool', text: 'Yang ini salah satu favorit saya!' },
+      { expr: 'thumbsup', text: 'Proyek ini seru banget pas dikerjain!' },
+      { expr: 'happy', text: 'Klik aja kalau mau lihat detailnya!' },
+      { expr: 'excited', text: 'Ini hasilnya mantap — cek deh!' },
+      { expr: 'idea', text: 'Ada banyak solusi teknis menarik di sini.' },
+      { expr: 'peace', text: 'Dibangun dengan rapi dari nol!' },
+      { expr: 'curious', text: 'Penasaran sama arsitekturnya? Klik aja!' }
+    ];
+    let activeCard = null;
+    let lastCardIdx = -1;
+
+    function triggerCardReaction() {
+      let idx = Math.floor(Math.random() * CARD_REACTIONS.length);
+      if (idx === lastCardIdx) idx = (idx + 1) % CARD_REACTIONS.length;
+      lastCardIdx = idx;
+      const pick = CARD_REACTIONS[idx];
+
+      clearTimeout(targetLeaveTimer);
+      isHoveringTarget = true;
+      if (introActive || sectionIntroActive) {
+        introActive = false;
+        sectionIntroActive = false;
+        clearIntroTimers();
+      }
+      applyExpression(pick.expr);
+      showBubble(pick.text, 0);
+    }
+
+    track.addEventListener('mouseover', (e) => {
+      const card = e.target.closest('.proj-card');
+      if (!card || card === activeCard) return;
+      activeCard = card;
+      triggerCardReaction();
+    });
+
+    track.addEventListener('mouseout', (e) => {
+      const card = e.target.closest('.proj-card');
+      if (!card) return;
+      const toCard = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('.proj-card') : null;
+      if (toCard === card) return;
+      activeCard = null;
+      clearTimeout(targetLeaveTimer);
+      targetLeaveTimer = setTimeout(() => {
+        isHoveringTarget = false;
+        hideBubble();
+        syncExpression();
+      }, 140);
+    });
+
+    track.addEventListener('click', (e) => {
+      if (e.target.closest('.proj-card')) {
+        triggerCardReaction();
+      }
+    });
+  }
+
   function playSequence(steps, onDone) {
     clearIntroTimers();
     let idx = 0;
