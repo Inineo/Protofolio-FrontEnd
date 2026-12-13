@@ -968,6 +968,8 @@ if (contactForm) {
 (() => {
   const wrap = document.getElementById('guideAvatar');
   const img = document.getElementById('guideAvatarImg');
+  const bubble = document.getElementById('guideBubble');
+  const bubbleText = document.getElementById('guideBubbleText');
   if (!wrap || !img) return;
 
   const EXPRESSIONS = [
@@ -975,8 +977,21 @@ if (contactForm) {
     'sad', 'thumbsup', 'talking', 'thinking'
   ];
 
-  // Preload all sprites so expression swaps are instant
-  EXPRESSIONS.forEach(name => {
+  const IDLE_SEQUENCE = [
+    { frame: 'idle_1', ms: 1600 },
+    { frame: 'idle_2', ms: 180 },
+    { frame: 'idle_3', ms: 160 },
+    { frame: 'idle_6', ms: 1100 },
+    { frame: 'idle_4', ms: 180 },
+    { frame: 'idle_5', ms: 180 },
+    { frame: 'idle_3', ms: 150 }
+  ];
+
+  // Preload all sprites (expressions + 6 idle frames)
+  [
+    ...EXPRESSIONS.filter(e => e !== 'idle'),
+    'idle_1', 'idle_2', 'idle_3', 'idle_4', 'idle_5', 'idle_6'
+  ].forEach(name => {
     const pre = new Image();
     pre.src = `images/guide/${name}.webp`;
   });
@@ -994,15 +1009,108 @@ if (contactForm) {
   let isHovering = false;
   let clickIndex = -1;
   let resetClickTimer = null;
+  let idleTimer = null;
+  let idleStep = 0;
+  let lastExpression = 'idle';
+  let introActive = false;
+  let typeTimer = null;
+  let hideBubbleTimer = null;
+  let introTimers = [];
 
-  function applyExpression(name) {
+  function clearIntroTimers() {
+    introTimers.forEach(id => clearTimeout(id));
+    introTimers = [];
+  }
+
+  function triggerShake() {
+    wrap.classList.remove('is-shaking');
+    void wrap.offsetWidth;
+    wrap.classList.add('is-shaking');
+  }
+
+  wrap.addEventListener('animationend', () => {
+    wrap.classList.remove('is-shaking');
+  });
+
+  function setSprite(name) {
     const nextSrc = `images/guide/${name}.webp`;
     if (img.getAttribute('src') !== nextSrc) {
       img.setAttribute('src', nextSrc);
     }
   }
 
+  function stopIdleLoop() {
+    clearTimeout(idleTimer);
+    idleTimer = null;
+  }
+
+  function runIdleLoop() {
+    stopIdleLoop();
+    const step = IDLE_SEQUENCE[idleStep % IDLE_SEQUENCE.length];
+    setSprite(step.frame);
+    idleStep = (idleStep + 1) % IDLE_SEQUENCE.length;
+    idleTimer = setTimeout(runIdleLoop, step.ms);
+  }
+
+  function applyExpression(name) {
+    const changed = name !== lastExpression;
+    lastExpression = name;
+
+    if (name === 'idle') {
+      wrap.classList.remove('is-shaking');
+      if (!idleTimer) {
+        idleStep = 0;
+        runIdleLoop();
+      }
+      return;
+    }
+    stopIdleLoop();
+    setSprite(name);
+    if (changed) {
+      triggerShake();
+    }
+  }
+
+  function hideBubble() {
+    clearInterval(typeTimer);
+    clearTimeout(hideBubbleTimer);
+    typeTimer = null;
+    hideBubbleTimer = null;
+    if (bubble) {
+      bubble.classList.remove('is-visible');
+      bubble.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  function showBubble(message, durationMs = 4500, onDone, onProgress) {
+    if (!bubble || !bubbleText) return;
+    clearInterval(typeTimer);
+    clearTimeout(hideBubbleTimer);
+    bubbleText.textContent = '';
+    bubble.classList.add('is-visible');
+    bubble.setAttribute('aria-hidden', 'false');
+
+    let i = 0;
+    typeTimer = setInterval(() => {
+      i += 1;
+      const typed = message.slice(0, i);
+      bubbleText.textContent = typed;
+      if (typeof onProgress === 'function') onProgress(typed);
+      if (i >= message.length) {
+        clearInterval(typeTimer);
+        typeTimer = null;
+        if (durationMs > 0) {
+          hideBubbleTimer = setTimeout(() => {
+            hideBubble();
+            if (typeof onDone === 'function') onDone();
+          }, durationMs);
+        }
+      }
+    }, 28);
+  }
+
   function syncExpression() {
+    if (introActive) return;
     const base = SECTION_MAP[currentSection] || 'idle';
     if (clickIndex >= 0) {
       applyExpression(EXPRESSIONS[clickIndex]);
@@ -1018,6 +1126,11 @@ if (contactForm) {
   window.setGuideSection = (sectionId) => {
     currentSection = sectionId;
     clickIndex = -1;
+    if (introActive && sectionId !== 'splash') {
+      introActive = false;
+      clearIntroTimers();
+      hideBubble();
+    }
     syncExpression();
   };
 
@@ -1026,18 +1139,27 @@ if (contactForm) {
     applyExpression(name);
   };
 
+  window.showGuideMessage = showBubble;
+
   wrap.addEventListener('mouseenter', () => {
     isHovering = true;
+    if (introActive) return;
     syncExpression();
   });
 
   wrap.addEventListener('mouseleave', () => {
     isHovering = false;
     clickIndex = -1;
+    if (introActive) return;
     syncExpression();
   });
 
   wrap.addEventListener('click', () => {
+    if (introActive) {
+      introActive = false;
+      clearIntroTimers();
+      hideBubble();
+    }
     clickIndex = (clickIndex + 1) % EXPRESSIONS.length;
     syncExpression();
     clearTimeout(resetClickTimer);
@@ -1046,4 +1168,36 @@ if (contactForm) {
       syncExpression();
     }, 2500);
   });
+
+  // Start idle frame, slide in from left, then 2-step Neo intro
+  applyExpression('idle');
+  introTimers.push(setTimeout(() => {
+    wrap.classList.add('is-entered');
+    introTimers.push(setTimeout(() => {
+      if (currentSection !== 'splash') return;
+      introActive = true;
+      applyExpression('happy');
+      showBubble('Hi, saya Neo!', 0);
+
+      introTimers.push(setTimeout(() => {
+        if (!introActive) return;
+        let laughedOnPortfolio = false;
+        applyExpression('talking');
+        showBubble(
+          'Akan menemani anda menelusuri portofolio ini.',
+          3200,
+          () => {
+            introActive = false;
+            syncExpression();
+          },
+          (typed) => {
+            if (!laughedOnPortfolio && typed.endsWith('portofolio')) {
+              laughedOnPortfolio = true;
+              applyExpression('thumbsup');
+            }
+          }
+        );
+      }, 1500));
+    }, 680));
+  }, 180));
 })();
