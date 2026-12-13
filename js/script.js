@@ -1000,13 +1000,24 @@ if (contactForm) {
     splash: 'idle',
     hero: 'cool',
     about: 'talking',
-    services: 'thinking',
-    portfolio: 'thumbsup',
+    services: 'thumbsup',
+    portfolio: 'cool',
     contact: 'happy'
+  };
+
+  const NAV_HINTS = {
+    '#splash': { expr: 'happy', text: 'Balik ke beranda awal portofolio saya.' },
+    '#hero': { expr: 'cool', text: 'Ini ringkasan cara kerja dan statistik saya.' },
+    '#about': { expr: 'talking', text: 'Kenalan lebih dekat sama saya dan aktivitas GitHub saya.' },
+    '#services': { expr: 'thumbsup', text: 'Ini layanan yang bisa saya bantu kerjakan buat kamu.' },
+    '#portfolio': { expr: 'cool', text: 'Yuk lihat karya-karya yang sudah saya bangun!' },
+    '#contact': { expr: 'happy', text: 'Punya ide seru? Kirim pesan langsung ke saya!' }
   };
 
   let currentSection = 'splash';
   let isHovering = false;
+  let isHoveringNav = false;
+  let navLeaveTimer = null;
   let clickIndex = -1;
   let resetClickTimer = null;
   let idleTimer = null;
@@ -1110,7 +1121,7 @@ if (contactForm) {
   }
 
   function syncExpression() {
-    if (introActive) return;
+    if (introActive || isHoveringNav) return;
     const base = SECTION_MAP[currentSection] || 'idle';
     if (clickIndex >= 0) {
       applyExpression(EXPRESSIONS[clickIndex]);
@@ -1122,6 +1133,32 @@ if (contactForm) {
     }
     applyExpression(base);
   }
+
+  document.querySelectorAll('#nav .nav__link').forEach(link => {
+    const href = link.getAttribute('href');
+    const hint = NAV_HINTS[href];
+    if (!hint) return;
+
+    link.addEventListener('mouseenter', () => {
+      clearTimeout(navLeaveTimer);
+      isHoveringNav = true;
+      if (introActive) {
+        introActive = false;
+        clearIntroTimers();
+      }
+      applyExpression(hint.expr);
+      showBubble(hint.text, 0);
+    });
+
+    link.addEventListener('mouseleave', () => {
+      clearTimeout(navLeaveTimer);
+      navLeaveTimer = setTimeout(() => {
+        isHoveringNav = false;
+        hideBubble();
+        syncExpression();
+      }, 140);
+    });
+  });
 
   window.setGuideSection = (sectionId) => {
     currentSection = sectionId;
