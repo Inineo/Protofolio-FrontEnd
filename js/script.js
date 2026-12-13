@@ -977,7 +977,7 @@ if (contactForm) {
     'sad', 'thumbsup', 'talking', 'thinking', 'research',
     'curious', 'ponder', 'wonder', 'idea', 'confused',
     'focused', 'zen', 'bored', 'question', 'excited',
-    'shocked', 'grumpy', 'stressed', 'chill', 'peace', 'meh'
+    'shocked', 'grumpy', 'stressed', 'chill', 'peace', 'meh', 'afk'
   ];
 
   const IDLE_SEQUENCE = [
@@ -990,10 +990,11 @@ if (contactForm) {
     { frame: 'idle_3', ms: 150 }
   ];
 
-  // Preload all sprites (expressions + 6 idle frames)
+  // Preload all sprites (expressions + 6 idle frames + 5 afk frames)
   [
-    ...EXPRESSIONS.filter(e => e !== 'idle'),
-    'idle_1', 'idle_2', 'idle_3', 'idle_4', 'idle_5', 'idle_6'
+    ...EXPRESSIONS.filter(e => e !== 'idle' && e !== 'afk'),
+    'idle_1', 'idle_2', 'idle_3', 'idle_4', 'idle_5', 'idle_6',
+    'afk_1', 'afk_2', 'afk_3', 'afk_4', 'afk_5'
   ].forEach(name => {
     const pre = new Image();
     pre.src = `images/guide/${name}.webp`;
@@ -1060,6 +1061,8 @@ if (contactForm) {
   let resetClickTimer = null;
   let idleTimer = null;
   let idleStep = 0;
+  let afkAnimTimer = null;
+  let afkStep = 0;
   let lastExpression = 'idle';
   let introActive = false;
   let sectionIntroActive = false;
@@ -1067,6 +1070,34 @@ if (contactForm) {
   let typeTimer = null;
   let hideBubbleTimer = null;
   let introTimers = [];
+  let afkTimer = null;
+  let isAfk = false;
+  let wakeActive = false;
+
+  function resetAfkTimer() {
+    if (isAfk) {
+      isAfk = false;
+      if (!isHoveringTarget) {
+        wakeActive = true;
+        applyExpression('grumpy');
+        showBubble('DARI MANA WOI!!', 2200, () => {
+          wakeActive = false;
+          syncExpression();
+        });
+      }
+    }
+    clearTimeout(afkTimer);
+    afkTimer = setTimeout(() => {
+      if (introActive || sectionIntroActive || isHoveringTarget || isHovering || wakeActive) return;
+      isAfk = true;
+      applyExpression('afk');
+    }, 8000);
+  }
+
+  ['mousemove', 'scroll', 'keydown', 'touchstart', 'click'].forEach(evt => {
+    window.addEventListener(evt, resetAfkTimer, { passive: true });
+  });
+  resetAfkTimer();
 
   function clearIntroTimers() {
     introTimers.forEach(id => clearTimeout(id));
@@ -1103,12 +1134,35 @@ if (contactForm) {
     idleTimer = setTimeout(runIdleLoop, step.ms);
   }
 
+  function stopAfkLoop() {
+    clearTimeout(afkAnimTimer);
+    afkAnimTimer = null;
+  }
+
+  function runAfkLoop() {
+    stopAfkLoop();
+    const introFrames = ['afk_1', 'afk_2', 'afk_3'];
+    const loopFrames = ['afk_4', 'afk_5'];
+    if (afkStep < introFrames.length) {
+      setSprite(introFrames[afkStep]);
+      afkStep += 1;
+      afkAnimTimer = setTimeout(runAfkLoop, 220);
+    } else {
+      const idx = (afkStep - introFrames.length) % loopFrames.length;
+      setSprite(loopFrames[idx]);
+      afkStep += 1;
+      afkAnimTimer = setTimeout(runAfkLoop, 550);
+    }
+  }
+
   function applyExpression(name) {
     const changed = name !== lastExpression;
     lastExpression = name;
 
     if (name === 'idle') {
-      wrap.classList.remove('is-shaking');
+      stopAfkLoop();
+      wrap.classList.remove('is-shaking', 'is-afk');
+      wrap.classList.add('is-idle');
       if (!idleTimer) {
         idleStep = 0;
         runIdleLoop();
@@ -1116,6 +1170,17 @@ if (contactForm) {
       return;
     }
     stopIdleLoop();
+    wrap.classList.remove('is-idle');
+    if (name === 'afk') {
+      wrap.classList.add('is-afk');
+      if (!afkAnimTimer) {
+        afkStep = 0;
+        runAfkLoop();
+      }
+      return;
+    }
+    stopAfkLoop();
+    wrap.classList.remove('is-afk');
     setSprite(name);
     if (changed) {
       triggerShake();
@@ -1345,35 +1410,32 @@ if (contactForm) {
     }, 2500);
   });
 
-  // Start idle frame, slide in from left, then 2-step Neo intro
+  // Start idle frame, then 2-step Neo intro (entrance handled by CSS animation)
   applyExpression('idle');
   introTimers.push(setTimeout(() => {
-    wrap.classList.add('is-entered');
-    introTimers.push(setTimeout(() => {
-      if (currentSection !== 'splash') return;
-      introActive = true;
-      applyExpression('happy');
-      showBubble('Hi, saya Neo!', 0);
+    if (currentSection !== 'splash') return;
+    introActive = true;
+    applyExpression('happy');
+    showBubble('Hi, saya Neo!', 0);
 
-      introTimers.push(setTimeout(() => {
-        if (!introActive) return;
-        let laughedOnPortfolio = false;
-        applyExpression('talking');
-        showBubble(
-          'Akan menemani anda menelusuri portofolio ini.',
-          3200,
-          () => {
-            introActive = false;
-            syncExpression();
-          },
-          (typed) => {
-            if (!laughedOnPortfolio && typed.endsWith('portofolio')) {
-              laughedOnPortfolio = true;
-              applyExpression('thumbsup');
-            }
+    introTimers.push(setTimeout(() => {
+      if (!introActive) return;
+      let laughedOnPortfolio = false;
+      applyExpression('talking');
+      showBubble(
+        'Akan menemani anda menelusuri portofolio ini.',
+        3200,
+        () => {
+          introActive = false;
+          syncExpression();
+        },
+        (typed) => {
+          if (!laughedOnPortfolio && typed.endsWith('portofolio')) {
+            laughedOnPortfolio = true;
+            applyExpression('thumbsup');
           }
-        );
-      }, 1500));
-    }, 680));
-  }, 180));
+        }
+      );
+    }, 1500));
+  }, 850));
 })();

@@ -2536,6 +2536,17 @@ textarea::placeholder {
 }
 
 /* ── GUIDE AVATAR (BOTTOM-LEFT) ─────────── */
+@keyframes guide-enter-left {
+  from {
+    transform: translateX(calc(-100% - 3rem));
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
 .guide-avatar {
   position: fixed;
   left: 2rem;
@@ -2545,14 +2556,7 @@ textarea::placeholder {
   pointer-events: auto;
   user-select: none;
   filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
-  transform: translateX(calc(-100% - 3rem));
-  opacity: 0;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-}
-
-.guide-avatar.is-entered {
-  transform: translateX(0);
-  opacity: 1;
+  animation: guide-enter-left 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
 
 .guide-avatar__img {
@@ -2577,6 +2581,15 @@ textarea::placeholder {
 
 .guide-avatar.is-shaking .guide-avatar__img {
   animation: guide-shake 0.26s steps(2, end);
+}
+
+@keyframes guide-idle-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.guide-avatar.is-idle .guide-avatar__img {
+  animation: guide-idle-bob 2.6s ease-in-out infinite;
 }
 
 .guide-bubble {
