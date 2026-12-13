@@ -974,7 +974,7 @@ if (contactForm) {
 
   const EXPRESSIONS = [
     'idle', 'happy', 'surprised', 'cool', 'angry',
-    'sad', 'thumbsup', 'talking', 'thinking'
+    'sad', 'thumbsup', 'talking', 'thinking', 'research'
   ];
 
   const IDLE_SEQUENCE = [
@@ -1016,11 +1016,33 @@ if (contactForm) {
 
   const ELEMENT_HINTS = [
     { selector: '.splash__photo', expr: 'cool', text: 'Keren kan vector saya?' },
-    { selector: '.pas-foto', expr: 'happy', text: 'Ganteng kan saya?' },
+    { selector: '.pas-foto', expr: 'cool', text: 'Ganteng kan saya?' },
+    { selector: '#githubTracker', expr: 'thumbsup', text: 'Ini log kontribusi GitHub saya — aktif ngoding!' },
+    { selector: '.github-tracker__user', expr: 'happy', text: 'Klik ini buat langsung ke profil GitHub saya!' },
     { selector: '#hero .terminal', expr: 'cool', text: 'Ini terminal saya — lagi cek stack dan status sistem.' },
     { selector: '#hero .hero__actions .btn--primary', expr: 'thumbsup', text: 'Klik aja kalau mau langsung lihat karya saya!' },
-    { selector: '#hero .hero__actions .btn--ghost', expr: 'happy', text: 'Yuk ngobrol! Ceritain aja ide proyek kamu.' }
+    { selector: '#hero .hero__actions .btn--ghost', expr: 'happy', text: 'Yuk ngobrol! Ceritain aja ide proyek kamu.' },
+    { selector: '#services .service-card:nth-child(1)', expr: 'cool', text: 'Bangun web dari tampilan sampai API & database!' },
+    { selector: '#services .service-card:nth-child(2)', expr: 'research', text: 'Integrasi AI, chatbot, RAG, sampai AI agent!' },
+    { selector: '#services .service-card:nth-child(3)', expr: 'happy', text: 'Desain antarmuka yang estetik dan nyaman dipakai.' },
+    { selector: '#services .service-card:nth-child(4)', expr: 'thumbsup', text: 'Rancang blueprint sistem, ERD, sampai alur agile!' }
   ];
+
+  const SECTION_INTROS = {
+    hero: [
+      { expr: 'talking', text: 'Ini bagian overview saya.', holdMs: 1300 },
+      { expr: 'cool', text: 'Ada statistik dan terminal mini di sini.', holdMs: 1500 },
+      { expr: 'thumbsup', text: 'Arahkan kursor buat cek detailnya!', holdMs: 2000 }
+    ],
+    about: [
+      { expr: 'talking', text: 'Ini bagian tentang saya dan latar belakang saya.', holdMs: 1400 },
+      { expr: 'thumbsup', text: 'Di bawah ada aktivitas GitHub saya!', holdMs: 1800 }
+    ],
+    services: [
+      { expr: 'talking', text: 'Ini daftar layanan yang saya kerjakan.', holdMs: 1300 },
+      { expr: 'thumbsup', text: 'Arahkan kursor ke tiap kartu buat detailnya!', holdMs: 1800 }
+    ]
+  };
 
   let currentSection = 'splash';
   let isHovering = false;
@@ -1032,6 +1054,8 @@ if (contactForm) {
   let idleStep = 0;
   let lastExpression = 'idle';
   let introActive = false;
+  let sectionIntroActive = false;
+  const seenSections = new Set(['splash']);
   let typeTimer = null;
   let hideBubbleTimer = null;
   let introTimers = [];
@@ -1129,17 +1153,16 @@ if (contactForm) {
   }
 
   function syncExpression() {
-    if (introActive || isHoveringTarget) return;
-    const base = SECTION_MAP[currentSection] || 'idle';
+    if (introActive || sectionIntroActive || isHoveringTarget) return;
     if (clickIndex >= 0) {
       applyExpression(EXPRESSIONS[clickIndex]);
       return;
     }
     if (isHovering) {
-      applyExpression(base === 'happy' ? 'cool' : 'happy');
+      applyExpression('happy');
       return;
     }
-    applyExpression(base);
+    applyExpression('idle');
   }
 
   function bindHoverHint(el, expr, text) {
@@ -1147,8 +1170,9 @@ if (contactForm) {
     el.addEventListener('mouseenter', () => {
       clearTimeout(targetLeaveTimer);
       isHoveringTarget = true;
-      if (introActive) {
+      if (introActive || sectionIntroActive) {
         introActive = false;
+        sectionIntroActive = false;
         clearIntroTimers();
       }
       applyExpression(expr);
@@ -1174,6 +1198,24 @@ if (contactForm) {
     bindHoverHint(document.querySelector(selector), expr, text);
   });
 
+  function playSequence(steps, onDone) {
+    clearIntroTimers();
+    let idx = 0;
+
+    function nextStep() {
+      if (idx >= steps.length) {
+        hideBubble();
+        if (typeof onDone === 'function') onDone();
+        return;
+      }
+      const step = steps[idx++];
+      applyExpression(step.expr);
+      showBubble(step.text, step.holdMs ?? 1600, nextStep);
+    }
+
+    nextStep();
+  }
+
   window.setGuideSection = (sectionId) => {
     currentSection = sectionId;
     clickIndex = -1;
@@ -1181,6 +1223,21 @@ if (contactForm) {
       introActive = false;
       clearIntroTimers();
       hideBubble();
+    }
+    if (sectionIntroActive) {
+      sectionIntroActive = false;
+      clearIntroTimers();
+      hideBubble();
+    }
+    const steps = SECTION_INTROS[sectionId];
+    if (steps && !seenSections.has(sectionId) && !isHoveringTarget) {
+      seenSections.add(sectionId);
+      sectionIntroActive = true;
+      playSequence(steps, () => {
+        sectionIntroActive = false;
+        syncExpression();
+      });
+      return;
     }
     syncExpression();
   };
