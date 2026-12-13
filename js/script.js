@@ -107,7 +107,7 @@ const navObserver = new IntersectionObserver(entries => {
       }
     }
   });
-}, { rootMargin: '-25% 0px -45% 0px', threshold: 0 });
+}, { rootMargin: '-40% 0px -40% 0px', threshold: 0 });
 
 sections.forEach(sec => navObserver.observe(sec));
 
@@ -1158,12 +1158,12 @@ if (contactForm) {
     if (afkStep < introFrames.length) {
       setSprite(introFrames[afkStep]);
       afkStep += 1;
-      afkAnimTimer = setTimeout(runAfkLoop, 220);
+      afkAnimTimer = setTimeout(runAfkLoop, 420);
     } else {
       const idx = (afkStep - introFrames.length) % loopFrames.length;
       setSprite(loopFrames[idx]);
       afkStep += 1;
-      afkAnimTimer = setTimeout(runAfkLoop, 550);
+      afkAnimTimer = setTimeout(runAfkLoop, 850);
     }
   }
 
@@ -1418,6 +1418,15 @@ if (contactForm) {
   });
 
   // Start idle frame, then 2-step Neo intro (entrance handled by CSS animation)
+  if (window.location.hash) {
+    const target = document.querySelector(window.location.hash);
+    if (target) {
+      setTimeout(() => {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 350);
+    }
+  }
+
   applyExpression('idle');
   introTimers.push(setTimeout(() => {
     if (currentSection !== 'splash') return;
