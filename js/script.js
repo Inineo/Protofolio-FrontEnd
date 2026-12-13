@@ -102,6 +102,9 @@ const navObserver = new IntersectionObserver(entries => {
         const href = link.getAttribute('href');
         link.classList.toggle('active', href === `#${id}`);
       });
+      if (typeof window.setGuideSection === 'function') {
+        window.setGuideSection(id);
+      }
     }
   });
 }, { rootMargin: '-25% 0px -45% 0px', threshold: 0 });
@@ -959,4 +962,88 @@ if (contactForm) {
       statusEl.textContent = `Unable to load graph — visit github.com/${username}`;
     }
   })();
+})();
+
+/* ── 12. GUIDE AVATAR EXPRESSIONS ───────── */
+(() => {
+  const wrap = document.getElementById('guideAvatar');
+  const img = document.getElementById('guideAvatarImg');
+  if (!wrap || !img) return;
+
+  const EXPRESSIONS = [
+    'idle', 'happy', 'surprised', 'cool', 'angry',
+    'sad', 'thumbsup', 'talking', 'thinking'
+  ];
+
+  // Preload all sprites so expression swaps are instant
+  EXPRESSIONS.forEach(name => {
+    const pre = new Image();
+    pre.src = `images/guide/${name}.webp`;
+  });
+
+  const SECTION_MAP = {
+    splash: 'idle',
+    hero: 'cool',
+    about: 'talking',
+    services: 'thinking',
+    portfolio: 'thumbsup',
+    contact: 'happy'
+  };
+
+  let currentSection = 'splash';
+  let isHovering = false;
+  let clickIndex = -1;
+  let resetClickTimer = null;
+
+  function applyExpression(name) {
+    const nextSrc = `images/guide/${name}.webp`;
+    if (img.getAttribute('src') !== nextSrc) {
+      img.setAttribute('src', nextSrc);
+    }
+  }
+
+  function syncExpression() {
+    const base = SECTION_MAP[currentSection] || 'idle';
+    if (clickIndex >= 0) {
+      applyExpression(EXPRESSIONS[clickIndex]);
+      return;
+    }
+    if (isHovering) {
+      applyExpression(base === 'happy' ? 'cool' : 'happy');
+      return;
+    }
+    applyExpression(base);
+  }
+
+  window.setGuideSection = (sectionId) => {
+    currentSection = sectionId;
+    clickIndex = -1;
+    syncExpression();
+  };
+
+  window.setGuideExpression = (name) => {
+    if (!EXPRESSIONS.includes(name)) return;
+    applyExpression(name);
+  };
+
+  wrap.addEventListener('mouseenter', () => {
+    isHovering = true;
+    syncExpression();
+  });
+
+  wrap.addEventListener('mouseleave', () => {
+    isHovering = false;
+    clickIndex = -1;
+    syncExpression();
+  });
+
+  wrap.addEventListener('click', () => {
+    clickIndex = (clickIndex + 1) % EXPRESSIONS.length;
+    syncExpression();
+    clearTimeout(resetClickTimer);
+    resetClickTimer = setTimeout(() => {
+      clickIndex = -1;
+      syncExpression();
+    }, 2500);
+  });
 })();

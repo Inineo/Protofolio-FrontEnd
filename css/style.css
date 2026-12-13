@@ -358,7 +358,7 @@ body:hover .cursor {
   height: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
 }
 
 /* Logo */
@@ -697,7 +697,7 @@ body:hover .cursor {
   padding-inline: var(--space-lg);
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   z-index: 5;
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -1526,7 +1526,7 @@ body:hover .cursor {
 .carousel__controls {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding-inline: var(--space-md);
   margin-top: var(--space-sm);
 }
@@ -1741,7 +1741,7 @@ textarea::placeholder {
 .footer__bottom {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding-top: var(--space-lg);
   border-top: 1px solid var(--clr-border);
   font-family: var(--font-mono);
@@ -2512,5 +2512,38 @@ textarea::placeholder {
   .cursor,
   .cursor-trail {
     display: none !important;
+  }
+}
+
+/* ── GUIDE AVATAR (BOTTOM-LEFT) ─────────── */
+.guide-avatar {
+  position: fixed;
+  left: 2 rem;
+  bottom: 0;
+  z-index: 95;
+  width: clamp(130px, 12vw, 200px);
+  pointer-events: auto;
+  user-select: none;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+}
+
+.guide-avatar__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  transition: transform 0.2s ease;
+}
+
+.guide-avatar:hover .guide-avatar__img {
+  transform: translateY(-4px);
+}
+
+@media (max-width: 900px) {
+  .guide-avatar {
+    left: 0.5rem;
+    bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+    width: clamp(84px, 21vw, 108px);
+    z-index: 105;
   }
 }
