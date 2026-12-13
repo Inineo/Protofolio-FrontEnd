@@ -1253,18 +1253,15 @@ if (contactForm) {
   function bindHoverHint(el, expr, text) {
     if (!el) return;
     el.addEventListener('mouseenter', () => {
+      if (introActive || sectionIntroActive) return;
       clearTimeout(targetLeaveTimer);
       isHoveringTarget = true;
-      if (introActive || sectionIntroActive) {
-        introActive = false;
-        sectionIntroActive = false;
-        clearIntroTimers();
-      }
       applyExpression(expr);
       showBubble(text, 0);
     });
 
     el.addEventListener('mouseleave', () => {
+      if (introActive || sectionIntroActive) return;
       clearTimeout(targetLeaveTimer);
       targetLeaveTimer = setTimeout(() => {
         isHoveringTarget = false;
@@ -1299,6 +1296,7 @@ if (contactForm) {
     let lastCardIdx = -1;
 
     function triggerCardReaction() {
+      if (introActive || sectionIntroActive) return;
       let idx = Math.floor(Math.random() * CARD_REACTIONS.length);
       if (idx === lastCardIdx) idx = (idx + 1) % CARD_REACTIONS.length;
       lastCardIdx = idx;
@@ -1306,11 +1304,6 @@ if (contactForm) {
 
       clearTimeout(targetLeaveTimer);
       isHoveringTarget = true;
-      if (introActive || sectionIntroActive) {
-        introActive = false;
-        sectionIntroActive = false;
-        clearIntroTimers();
-      }
       applyExpression(pick.expr);
       showBubble(pick.text, 0);
     }
@@ -1323,6 +1316,7 @@ if (contactForm) {
     });
 
     track.addEventListener('mouseout', (e) => {
+      if (introActive || sectionIntroActive) return;
       const card = e.target.closest('.proj-card');
       if (!card) return;
       const toCard = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('.proj-card') : null;
@@ -1375,8 +1369,9 @@ if (contactForm) {
       hideBubble();
     }
     const steps = SECTION_INTROS[sectionId];
-    if (steps && !seenSections.has(sectionId) && !isHoveringTarget) {
+    if (steps && !seenSections.has(sectionId)) {
       seenSections.add(sectionId);
+      isHoveringTarget = false;
       sectionIntroActive = true;
       playSequence(steps, () => {
         sectionIntroActive = false;
