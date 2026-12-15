@@ -2687,10 +2687,10 @@ textarea::placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
   color: var(--clr-white);
-  opacity: 0.8;
+  opacity: 0.95;
   transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease;
 }
 
@@ -2701,8 +2701,8 @@ textarea::placeholder {
 }
 
 .floating-socials svg {
-  width: 20px;
-  height: 20px;
+  width: 28px;
+  height: 28px;
   display: block;
 }
 

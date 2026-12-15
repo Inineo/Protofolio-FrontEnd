@@ -1531,6 +1531,7 @@ if (contactForm) {
   const accordion = document.getElementById('servicesAccordion');
   if (!accordion) return;
   const items = accordion.querySelectorAll('.services-acc__item');
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   function openItem(target) {
     items.forEach(el => {
@@ -1545,7 +1546,7 @@ if (contactForm) {
     const trigger = item.querySelector('.services-acc__trigger');
     if (!trigger) return;
 
-    item.addEventListener('mouseenter', () => openItem(item));
+    if (canHover) item.addEventListener('mouseenter', () => openItem(item));
 
     trigger.addEventListener('click', () => {
       const wasOpen = item.classList.contains('is-open');
@@ -1558,13 +1559,15 @@ if (contactForm) {
     });
   });
 
-  accordion.addEventListener('mouseleave', () => {
-    items.forEach(el => {
-      el.classList.remove('is-open');
-      const btn = el.querySelector('.services-acc__trigger');
-      if (btn) btn.setAttribute('aria-expanded', 'false');
+  if (canHover) {
+    accordion.addEventListener('mouseleave', () => {
+      items.forEach(el => {
+        el.classList.remove('is-open');
+        const btn = el.querySelector('.services-acc__trigger');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
     });
-  });
+  }
 })();
 
 /* ── SERVICES TECH STACK GLOW ─── */
