@@ -2717,18 +2717,32 @@ textarea::placeholder {
   overflow: hidden;
 }
 
+.services .section-header {
+  margin-left: auto;
+  text-align: right;
+  max-width: 540px;
+}
+
+.services .section-label {
+  justify-content: flex-end;
+}
+
+.services .section-sub {
+  margin-left: auto;
+}
+
 .services-arc {
   position: relative;
-  min-height: 640px;
-  margin-top: 2rem;
+  min-height: 540px;
+  margin-top: 1rem;
 }
 
 .services-arc__circle {
   position: absolute;
-  left: -520px;
+  left: -620px;
   top: 50%;
-  width: 820px;
-  height: 820px;
+  width: 960px;
+  height: 960px;
   transform: translateY(-50%);
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -2738,20 +2752,20 @@ textarea::placeholder {
 .services-arc__list {
   position: relative;
   width: 100%;
-  height: 640px;
+  height: 540px;
 }
 
 .services-arc__item {
   position: absolute;
-  /* Circle center is at left: -520px + 410px = -110px */
-  left: -110px;
+  /* Circle center is at left: -620px + 480px = -140px */
+  left: -140px;
   top: 50%;
-  --angle: calc((var(--idx) - 1.5) * 24deg);
-  transform: translateY(-50%) rotate(var(--angle)) translateX(410px) rotate(calc(-1 * var(--angle))) translateX(-28px);
+  --angle: calc((var(--idx) - 1.5) * 18deg);
+  transform: translateY(-50%) rotate(var(--angle)) translateX(480px) rotate(calc(-1 * var(--angle))) translateX(-28px);
   display: flex;
   align-items: flex-start;
   gap: 1.75rem;
-  width: min(620px, calc(100vw - 260px));
+  width: min(600px, calc(100vw - 380px));
 }
 
 .services-arc__badge {
