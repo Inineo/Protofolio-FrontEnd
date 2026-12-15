@@ -43,7 +43,19 @@ if (cursor && cursorTrail) {
     document.addEventListener('mousemove', e => {
       mouseX = e.clientX;
       mouseY = e.clientY;
+      cursor.style.opacity = '1';
+      cursorTrail.style.opacity = cursorScale > 1 ? '0.2' : '0.6';
       cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%) scale(${cursorScale})`;
+    });
+
+    document.addEventListener('mouseleave', () => {
+      cursor.style.opacity = '0';
+      cursorTrail.style.opacity = '0';
+    });
+
+    window.addEventListener('blur', () => {
+      cursor.style.opacity = '0';
+      cursorTrail.style.opacity = '0';
     });
 
     // Smooth trail
