@@ -312,12 +312,23 @@
     <!-- ░░░░░░░░░░ SERVICES ░░░░░░░░░░ -->
     <section class="services section" id="services">
       <div class="container">
-        <div class="services-stage">
-          <div class="services-arc" id="servicesArc" style="--active-idx: 1.5;">
-            <div class="services-arc__circle" aria-hidden="true"></div>
-            <div class="services-arc__list">
-              <button type="button" class="services-arc__item" data-idx="0" style="--idx: 0;">
-                <div class="services-arc__badge" aria-hidden="true">
+        <div class="section-header fade-in">
+          <div class="section-label">
+            <span class="section-label__num">02</span>
+            <span class="section-label__line"></span>
+            <span>services.exe</span>
+          </div>
+          <h2 class="section-heading">
+            Apa yang saya<br /><span class="accent">tawarkan</span> untukmu
+          </h2>
+          <p class="section-sub">Dari ide ke produk — saya handle semuanya dengan presisi dan estetika tinggi.</p>
+        </div>
+
+        <div class="services-accordion fade-in" id="servicesAccordion">
+          <div class="services-acc__item">
+            <button type="button" class="services-acc__trigger" aria-expanded="false">
+              <span class="services-acc__left">
+                <span class="services-acc__icon" aria-hidden="true">
                   <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect x="5" y="7" width="30" height="26" rx="3" stroke="currentColor" stroke-width="2" />
                     <path d="M5 14h30" stroke="currentColor" stroke-width="2" />
@@ -325,12 +336,27 @@
                     <circle cx="14" cy="10.5" r="1" fill="currentColor" />
                     <path d="M15 20l-3.5 3.5L15 27M25 20l3.5 3.5L25 27M21.5 19l-3 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
+                </span>
+                <span class="services-acc__title">Fullstack Web Development</span>
+              </span>
+              <span class="services-acc__plus" aria-hidden="true">+</span>
+            </button>
+            <div class="services-acc__panel">
+              <div class="services-acc__body">
+                <p class="services-acc__desc">
+                  Membangun aplikasi web end-to-end — mulai dari antarmuka yang responsif dan interaktif hingga API serta database yang cepat dan scalable.
+                </p>
+                <div class="services-acc__tags">
+                  <span>React</span><span>Next.js</span><span>Node.js</span><span>Supabase</span><span>PostgreSQL</span><span>REST API</span><span>Motion UI</span>
                 </div>
-                <span class="services-arc__title">Fullstack Web Development</span>
-              </button>
+              </div>
+            </div>
+          </div>
 
-              <button type="button" class="services-arc__item" data-idx="1" style="--idx: 1;">
-                <div class="services-arc__badge" aria-hidden="true">
+          <div class="services-acc__item">
+            <button type="button" class="services-acc__trigger" aria-expanded="false">
+              <span class="services-acc__left">
+                <span class="services-acc__icon" aria-hidden="true">
                   <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="20" cy="20" r="5" stroke="currentColor" stroke-width="2" />
                     <circle cx="9" cy="11" r="2.5" stroke="currentColor" stroke-width="2" />
@@ -339,52 +365,73 @@
                     <circle cx="31" cy="29" r="2.5" stroke="currentColor" stroke-width="2" />
                     <path d="M11 12.8L16 16.5M29 12.8L24 16.5M11 27.2L16 23.5M29 27.2L24 23.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
                   </svg>
+                </span>
+                <span class="services-acc__title">AI Engineering &amp; Automation</span>
+              </span>
+              <span class="services-acc__plus" aria-hidden="true">+</span>
+            </button>
+            <div class="services-acc__panel">
+              <div class="services-acc__body">
+                <p class="services-acc__desc">
+                  Mengintegrasikan kecerdasan AI ke dalam produk nyata — mulai dari chatbot cerdas, RAG pipeline, AI workflow automation, hingga custom AI agent.
+                </p>
+                <div class="services-acc__tags">
+                  <span>Python</span><span>LLM</span><span>RAG</span><span>AI Agents</span><span>OpenAI / Gemini</span><span>Prompt Engineering</span>
                 </div>
-                <span class="services-arc__title">AI Engineering &amp; Automation</span>
-              </button>
+              </div>
+            </div>
+          </div>
 
-              <button type="button" class="services-arc__item" data-idx="2" style="--idx: 2;">
-                <div class="services-arc__badge" aria-hidden="true">
+          <div class="services-acc__item">
+            <button type="button" class="services-acc__trigger" aria-expanded="false">
+              <span class="services-acc__left">
+                <span class="services-acc__icon" aria-hidden="true">
                   <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect x="6" y="8" width="28" height="24" rx="2" stroke="currentColor" stroke-width="2" />
                     <path d="M6 15h28M15 15v17" stroke="currentColor" stroke-width="2" />
                     <rect x="19" y="19" width="11" height="9" rx="1.5" stroke="currentColor" stroke-width="2" />
                   </svg>
+                </span>
+                <span class="services-acc__title">UI/UX &amp; Product Design</span>
+              </span>
+              <span class="services-acc__plus" aria-hidden="true">+</span>
+            </button>
+            <div class="services-acc__panel">
+              <div class="services-acc__body">
+                <p class="services-acc__desc">
+                  Merancang antarmuka yang estetik sekaligus membumi dengan kebutuhan pengguna — dari riset alur user, wireframe, hingga design system dan micro-interaction.
+                </p>
+                <div class="services-acc__tags">
+                  <span>Figma</span><span>User Flow</span><span>Design System</span><span>Prototyping</span><span>Micro-interaction</span><span>UX Research</span>
                 </div>
-                <span class="services-arc__title">UI/UX &amp; Product Design</span>
-              </button>
+              </div>
+            </div>
+          </div>
 
-              <button type="button" class="services-arc__item" data-idx="3" style="--idx: 3;">
-                <div class="services-arc__badge" aria-hidden="true">
+          <div class="services-acc__item">
+            <button type="button" class="services-acc__trigger" aria-expanded="false">
+              <span class="services-acc__left">
+                <span class="services-acc__icon" aria-hidden="true">
                   <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect x="16" y="6" width="8" height="6" rx="1" stroke="currentColor" stroke-width="2" />
                     <rect x="6" y="22" width="8" height="6" rx="1" stroke="currentColor" stroke-width="2" />
                     <rect x="26" y="22" width="8" height="6" rx="1" stroke="currentColor" stroke-width="2" />
                     <path d="M20 12v6m0 0h-10v4m10 -4h10v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
+                </span>
+                <span class="services-acc__title">System Analyst &amp; Architecture</span>
+              </span>
+              <span class="services-acc__plus" aria-hidden="true">+</span>
+            </button>
+            <div class="services-acc__panel">
+              <div class="services-acc__body">
+                <p class="services-acc__desc">
+                  Memetakan kebutuhan bisnis dan teknis menjadi blueprint sistem serta PRD yang terstruktur, sekaligus mengawal eksekusi tim secara agile.
+                </p>
+                <div class="services-acc__tags">
+                  <span>Flowchart</span><span>Use Case</span><span>Activity Diagram</span><span>ERD</span><span>PRD</span><span>Scrum Master</span><span>Architecture</span>
                 </div>
-                <span class="services-arc__title">System Analyst &amp; Architecture</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="services-right">
-            <div class="section-header fade-in">
-              <div class="section-label">
-                <span class="section-label__num">02</span>
-                <span class="section-label__line"></span>
-                <span>services.exe</span>
               </div>
-              <h2 class="section-heading">
-                Apa yang saya<br /><span class="accent">tawarkan</span> untukmu
-              </h2>
-              <p class="section-sub">Dari ide ke produk — saya handle semuanya dengan presisi dan estetika tinggi.</p>
-            </div>
-
-            <div class="services-detail-panel" id="servicesDetailPanel" aria-live="polite">
-              <h3 class="services-detail-panel__title" id="servicesDetailTitle"></h3>
-              <p class="services-detail-panel__desc" id="servicesDetailDesc"></p>
-              <div class="services-detail-panel__tags" id="servicesDetailTags"></div>
             </div>
           </div>
         </div>

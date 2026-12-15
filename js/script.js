@@ -1513,74 +1513,28 @@ if (contactForm) {
 })();
 
 
-/* ── SERVICES QUARTER-CIRCLE ARC INTERACTION ── */
+/* ── SERVICES EXPANDABLE ACCORDION ROWS ── */
 (() => {
-  const arc = document.getElementById('servicesArc');
-  const panel = document.getElementById('servicesDetailPanel');
-  const titleEl = document.getElementById('servicesDetailTitle');
-  const descEl = document.getElementById('servicesDetailDesc');
-  const tagsEl = document.getElementById('servicesDetailTags');
-  if (!arc) return;
-
-  const SERVICES_DATA = [
-    {
-      title: 'Fullstack Web Development',
-      desc: 'Membangun aplikasi web end-to-end — mulai dari antarmuka yang responsif dan interaktif hingga API serta database yang cepat dan scalable.',
-      tags: ['React', 'Next.js', 'Node.js', 'Supabase', 'PostgreSQL', 'REST API', 'Motion UI']
-    },
-    {
-      title: 'AI Engineering & Automation',
-      desc: 'Mengintegrasikan kecerdasan AI ke dalam produk nyata — mulai dari chatbot cerdas, RAG pipeline, AI workflow automation, hingga custom AI agent.',
-      tags: ['Python', 'LLM', 'RAG', 'AI Agents', 'OpenAI / Gemini', 'Prompt Engineering']
-    },
-    {
-      title: 'UI/UX & Product Design',
-      desc: 'Merancang antarmuka yang estetik sekaligus membumi dengan kebutuhan pengguna — dari riset alur user, wireframe, hingga design system dan micro-interaction.',
-      tags: ['Figma', 'User Flow', 'Design System', 'Prototyping', 'Micro-interaction', 'UX Research']
-    },
-    {
-      title: 'System Analyst & Architecture',
-      desc: 'Memetakan kebutuhan bisnis dan teknis menjadi blueprint sistem serta PRD yang terstruktur, sekaligus mengawal eksekusi tim secara agile.',
-      tags: ['Flowchart', 'Use Case', 'Activity Diagram', 'ERD', 'PRD', 'Scrum Master', 'Architecture']
-    }
-  ];
-
-  const items = arc.querySelectorAll('.services-arc__item');
-  let switchTimer = null;
+  const accordion = document.getElementById('servicesAccordion');
+  if (!accordion) return;
+  const items = accordion.querySelectorAll('.services-acc__item');
 
   items.forEach(item => {
-    item.addEventListener('click', () => {
-      const idx = Number(item.dataset.idx);
-      const wasActive = item.classList.contains('is-active');
+    const trigger = item.querySelector('.services-acc__trigger');
+    if (!trigger) return;
 
-      items.forEach(el => el.classList.remove('is-active'));
-      clearTimeout(switchTimer);
+    trigger.addEventListener('click', () => {
+      const wasOpen = item.classList.contains('is-open');
 
-      if (wasActive) {
-        arc.style.setProperty('--active-idx', '1.5');
-        if (panel) {
-          panel.classList.remove('is-visible', 'is-switching');
-        }
-      } else {
-        item.classList.add('is-active');
-        arc.style.setProperty('--active-idx', String(idx));
-        const data = SERVICES_DATA[idx];
-        if (panel && data) {
-          const applyContent = () => {
-            if (titleEl) titleEl.textContent = data.title;
-            if (descEl) descEl.textContent = data.desc;
-            if (tagsEl) tagsEl.innerHTML = data.tags.map(t => `<span>${t}</span>`).join('');
-            panel.classList.add('is-visible');
-            panel.classList.remove('is-switching');
-          };
+      items.forEach(el => {
+        el.classList.remove('is-open');
+        const btn = el.querySelector('.services-acc__trigger');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
 
-          if (panel.classList.contains('is-visible')) {
-            panel.classList.add('is-switching');
-            switchTimer = setTimeout(applyContent, 160);
-          } else {
-            applyContent();
-          }
-        }
+      if (!wasOpen) {
+        item.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
       }
     });
   });
