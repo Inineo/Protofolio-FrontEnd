@@ -1098,6 +1098,7 @@ if (contactForm) {
   let hideBubbleTimer = null;
   let introTimers = [];
   let afkTimer = null;
+  let wakeTimer = null;
   let isAfk = false;
   let wakeActive = false;
 
@@ -1127,10 +1128,12 @@ if (contactForm) {
       if (!isHoveringTarget) {
         wakeActive = true;
         applyExpression('grumpy');
-        showBubble('DARI MANA WOI!!', 2200, () => {
+        clearTimeout(wakeTimer);
+        wakeTimer = setTimeout(() => {
           wakeActive = false;
           syncExpression();
-        });
+        }, 2200);
+        showBubble('DARI MANA WOI!!', 2200);
       }
     }
     scheduleAfk(8000);
