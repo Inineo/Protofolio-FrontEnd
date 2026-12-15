@@ -1546,6 +1546,7 @@ if (contactForm) {
   ];
 
   const items = arc.querySelectorAll('.services-arc__item');
+  let switchTimer = null;
 
   items.forEach(item => {
     item.addEventListener('click', () => {
@@ -1553,19 +1554,32 @@ if (contactForm) {
       const wasActive = item.classList.contains('is-active');
 
       items.forEach(el => el.classList.remove('is-active'));
+      clearTimeout(switchTimer);
 
       if (wasActive) {
         arc.style.setProperty('--active-idx', '1.5');
-        if (panel) panel.classList.remove('is-visible');
+        if (panel) {
+          panel.classList.remove('is-visible', 'is-switching');
+        }
       } else {
         item.classList.add('is-active');
         arc.style.setProperty('--active-idx', String(idx));
         const data = SERVICES_DATA[idx];
         if (panel && data) {
-          if (titleEl) titleEl.textContent = data.title;
-          if (descEl) descEl.textContent = data.desc;
-          if (tagsEl) tagsEl.innerHTML = data.tags.map(t => `<span>${t}</span>`).join('');
-          panel.classList.add('is-visible');
+          const applyContent = () => {
+            if (titleEl) titleEl.textContent = data.title;
+            if (descEl) descEl.textContent = data.desc;
+            if (tagsEl) tagsEl.innerHTML = data.tags.map(t => `<span>${t}</span>`).join('');
+            panel.classList.add('is-visible');
+            panel.classList.remove('is-switching');
+          };
+
+          if (panel.classList.contains('is-visible')) {
+            panel.classList.add('is-switching');
+            switchTimer = setTimeout(applyContent, 160);
+          } else {
+            applyContent();
+          }
         }
       }
     });
