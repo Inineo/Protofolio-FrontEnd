@@ -990,15 +990,30 @@ if (contactForm) {
     { frame: 'idle_3', ms: 150 }
   ];
 
-  // Preload all sprites (expressions + 6 idle frames + 5 afk frames)
-  [
-    ...EXPRESSIONS.filter(e => e !== 'idle' && e !== 'afk'),
+  // Preload only core sprites after page load to save InfinityFree hits & bandwidth
+  const CORE_SPRITES = [
     'idle_1', 'idle_2', 'idle_3', 'idle_4', 'idle_5', 'idle_6',
+    'talking', 'cool', 'happy', 'thumbsup', 'grumpy',
     'afk_1', 'afk_2', 'afk_3', 'afk_4', 'afk_5'
-  ].forEach(name => {
-    const pre = new Image();
-    pre.src = `images/guide/${name}.webp`;
-  });
+  ];
+  const preloadCoreSprites = () => {
+    CORE_SPRITES.forEach(name => {
+      const pre = new Image();
+      pre.src = `images/guide/${name}.webp`;
+    });
+  };
+  const schedulePreload = () => {
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(preloadCoreSprites, { timeout: 3000 });
+    } else {
+      setTimeout(preloadCoreSprites, 1500);
+    }
+  };
+  if (document.readyState === 'complete') {
+    schedulePreload();
+  } else {
+    window.addEventListener('load', schedulePreload, { once: true });
+  }
 
   const SECTION_MAP = {
     splash: 'idle',
@@ -1086,6 +1101,26 @@ if (contactForm) {
   let isAfk = false;
   let wakeActive = false;
 
+  function activateAfk() {
+    if (introActive || sectionIntroActive || wakeActive) return false;
+    if (isAfk) return true;
+    isHoveringTarget = false;
+    isHovering = false;
+    hideBubble();
+    isAfk = true;
+    applyExpression('afk');
+    return true;
+  }
+
+  function scheduleAfk(delay = 8000) {
+    clearTimeout(afkTimer);
+    afkTimer = setTimeout(() => {
+      if (!activateAfk()) {
+        scheduleAfk(2000);
+      }
+    }, delay);
+  }
+
   function resetAfkTimer() {
     if (isAfk) {
       isAfk = false;
@@ -1098,16 +1133,23 @@ if (contactForm) {
         });
       }
     }
-    clearTimeout(afkTimer);
-    afkTimer = setTimeout(() => {
-      if (introActive || sectionIntroActive || isHoveringTarget || isHovering || wakeActive) return;
-      isAfk = true;
-      applyExpression('afk');
-    }, 8000);
+    scheduleAfk(8000);
   }
 
-  ['mousemove', 'scroll', 'keydown', 'touchstart', 'click'].forEach(evt => {
+  ['mousemove', 'mouseenter', 'scroll', 'keydown', 'touchstart', 'click'].forEach(evt => {
     window.addEventListener(evt, resetAfkTimer, { passive: true });
+  });
+  document.addEventListener('mouseleave', () => {
+    clearTimeout(afkTimer);
+    if (!activateAfk()) {
+      scheduleAfk(2000);
+    }
+  });
+  window.addEventListener('blur', () => {
+    clearTimeout(afkTimer);
+    if (!activateAfk()) {
+      scheduleAfk(2000);
+    }
   });
   resetAfkTimer();
 
@@ -1358,13 +1400,11 @@ if (contactForm) {
   window.setGuideSection = (sectionId) => {
     currentSection = sectionId;
     clickIndex = -1;
+    if (sectionIntroActive) {
+      return;
+    }
     if (introActive && sectionId !== 'splash') {
       introActive = false;
-      clearIntroTimers();
-      hideBubble();
-    }
-    if (sectionIntroActive) {
-      sectionIntroActive = false;
       clearIntroTimers();
       hideBubble();
     }
@@ -1391,18 +1431,19 @@ if (contactForm) {
 
   wrap.addEventListener('mouseenter', () => {
     isHovering = true;
-    if (introActive) return;
+    if (introActive || sectionIntroActive) return;
     syncExpression();
   });
 
   wrap.addEventListener('mouseleave', () => {
     isHovering = false;
     clickIndex = -1;
-    if (introActive) return;
+    if (introActive || sectionIntroActive) return;
     syncExpression();
   });
 
   wrap.addEventListener('click', () => {
+    if (sectionIntroActive) return;
     if (introActive) {
       introActive = false;
       clearIntroTimers();
