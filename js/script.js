@@ -1593,9 +1593,11 @@ if (contactForm) {
 
   let started = false;
   const isMobile = window.matchMedia('(max-width: 768px)').matches;
+  const deviceWidth = Math.min(window.screen.width, window.screen.height);
+  const isIPhone12to16 = /iPhone/i.test(navigator.userAgent) && deviceWidth >= 375 && deviceWidth <= 440;
   const radius = isMobile ? 28 : 64;
   const diameter = radius * 2;
-  const targetSpeed = isMobile ? 1.2 : 2.8;
+  const targetSpeed = isIPhone12to16 ? 0.75 : isMobile ? 1.2 : 2.8;
   const bodies = [];
   let rafId = null;
 
