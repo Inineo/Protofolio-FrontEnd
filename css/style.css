@@ -2708,7 +2708,13 @@ textarea::placeholder {
 
 @media (max-width: 768px) {
   .floating-socials {
-    display: none;
+    top: calc(var(--header-h) / 2);
+    right: var(--space-md);
+    bottom: auto;
+    z-index: 1001;
+    flex-direction: row;
+    gap: 0.65rem;
+    transform: translateY(-50%);
   }
 }
 
