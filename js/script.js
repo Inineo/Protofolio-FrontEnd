@@ -1106,6 +1106,7 @@ if (contactForm) {
   let introActive = false;
   let sectionIntroActive = false;
   const seenSections = new Set(['splash']);
+  const sectionStepProgress = {};
   let typeTimer = null;
   let hideBubbleTimer = null;
   let introTimers = [];
@@ -1394,9 +1395,9 @@ if (contactForm) {
     });
   }
 
-  function playSequence(steps, onDone) {
+  function playSequence(steps, onDone, startIndex = 0, onStepStart) {
     clearIntroTimers();
-    let idx = 0;
+    let idx = startIndex;
 
     function nextStep() {
       if (idx >= steps.length) {
@@ -1404,6 +1405,8 @@ if (contactForm) {
         if (typeof onDone === 'function') onDone();
         return;
       }
+      const currentIdx = idx;
+      if (typeof onStepStart === 'function') onStepStart(currentIdx);
       const step = steps[idx++];
       applyExpression(step.expr);
       showBubble(step.text, step.holdMs ?? 1600, nextStep);
@@ -1415,23 +1418,33 @@ if (contactForm) {
   window.setGuideSection = (sectionId) => {
     currentSection = sectionId;
     clickIndex = -1;
-    if (sectionIntroActive) {
-      return;
-    }
     if (introActive && sectionId !== 'splash') {
       introActive = false;
       clearIntroTimers();
       hideBubble();
     }
+    if (sectionIntroActive) {
+      sectionIntroActive = false;
+      clearIntroTimers();
+      hideBubble();
+    }
     const steps = SECTION_INTROS[sectionId];
     if (steps && !seenSections.has(sectionId)) {
-      seenSections.add(sectionId);
+      const startIndex = sectionStepProgress[sectionId] || 0;
       isHoveringTarget = false;
       sectionIntroActive = true;
-      playSequence(steps, () => {
-        sectionIntroActive = false;
-        syncExpression();
-      });
+      playSequence(
+        steps,
+        () => {
+          seenSections.add(sectionId);
+          sectionIntroActive = false;
+          syncExpression();
+        },
+        startIndex,
+        (stepIdx) => {
+          sectionStepProgress[sectionId] = stepIdx;
+        }
+      );
       return;
     }
     syncExpression();
