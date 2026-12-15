@@ -1519,23 +1519,37 @@ if (contactForm) {
   if (!accordion) return;
   const items = accordion.querySelectorAll('.services-acc__item');
 
+  function openItem(target) {
+    items.forEach(el => {
+      const isTarget = el === target;
+      el.classList.toggle('is-open', isTarget);
+      const btn = el.querySelector('.services-acc__trigger');
+      if (btn) btn.setAttribute('aria-expanded', isTarget ? 'true' : 'false');
+    });
+  }
+
   items.forEach(item => {
     const trigger = item.querySelector('.services-acc__trigger');
     if (!trigger) return;
 
+    item.addEventListener('mouseenter', () => openItem(item));
+
     trigger.addEventListener('click', () => {
       const wasOpen = item.classList.contains('is-open');
-
-      items.forEach(el => {
-        el.classList.remove('is-open');
-        const btn = el.querySelector('.services-acc__trigger');
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-      });
-
-      if (!wasOpen) {
-        item.classList.add('is-open');
-        trigger.setAttribute('aria-expanded', 'true');
+      if (wasOpen) {
+        item.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+      } else {
+        openItem(item);
       }
+    });
+  });
+
+  accordion.addEventListener('mouseleave', () => {
+    items.forEach(el => {
+      el.classList.remove('is-open');
+      const btn = el.querySelector('.services-acc__trigger');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
     });
   });
 })();
