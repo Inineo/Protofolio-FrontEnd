@@ -248,7 +248,7 @@ body:hover .cursor {
 }
 
 .section-sub {
-  color: var(--clr-grey-light);
+  color: rgba(255, 255, 255, 0.72);
   font-size: 1rem;
   max-width: 480px;
 }
@@ -1359,7 +1359,7 @@ body:hover .cursor {
 }
 
 .service-card__desc {
-  color: var(--clr-grey-light);
+  color: rgba(255, 255, 255, 0.84);
   font-size: 0.88rem;
   margin-bottom: var(--space-sm);
 }
@@ -2816,7 +2816,7 @@ textarea::placeholder {
 
 .services-acc__desc {
   max-width: 680px;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.88);
   font-size: 0.96rem;
   line-height: 1.7;
   margin-bottom: 0.9rem;
@@ -2883,23 +2883,26 @@ textarea::placeholder {
   position: absolute;
   left: 0;
   top: 0;
-  width: 96px;
-  height: 96px;
+  width: 128px;
+  height: 128px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--logo-color, #fff);
-  opacity: 0.34;
+  opacity: 0.32;
   will-change: transform;
   user-select: none;
-  filter: brightness(0.72) drop-shadow(0 3px 10px rgba(0, 0, 0, 0.28));
+  filter: brightness(0.7) drop-shadow(0 3px 10px rgba(0, 0, 0, 0.28));
 }
 
-.gravity-logo svg {
-  width: 74px;
-  height: 74px;
+.gravity-logo img {
+  width: 104px;
+  height: 104px;
   display: block;
-  stroke-width: 2.2;
+  object-fit: contain;
+}
+
+.gravity-logo--github img {
+  filter: brightness(0) invert(1);
 }
 
 .gravity-logo span {
@@ -2909,4 +2912,17 @@ textarea::placeholder {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+@media (max-width: 768px) {
+  .gravity-logo {
+    width: 56px;
+    height: 56px;
+    opacity: 0.14;
+    filter: brightness(0.62) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.2));
+  }
+
+  .gravity-logo img {
+    width: 46px;
+    height: 46px;
+  }
 }
