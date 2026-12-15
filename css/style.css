@@ -2712,204 +2712,143 @@ textarea::placeholder {
   }
 }
 
-/* ── SERVICES CIRCULAR ARC DIAL ─────────── */
-.services-dial {
-  position: relative;
-  display: grid;
-  grid-template-columns: 320px 1fr;
-  align-items: center;
-  gap: 3.5rem;
-  min-height: 440px;
-  padding: 2rem 0;
+/* ── SERVICES HALF-CIRCLE ARC ──────────── */
+.services {
+  overflow: hidden;
 }
 
-.services-dial__arc-wrap {
+.services-arc {
   position: relative;
-  width: 320px;
-  height: 440px;
-  overflow: visible;
+  min-height: 640px;
+  margin-top: 2rem;
 }
 
-.services-dial__arc {
+.services-arc__circle {
   position: absolute;
-  right: 110px;
+  left: -520px;
   top: 50%;
-  width: 520px;
-  height: 520px;
+  width: 820px;
+  height: 820px;
   transform: translateY(-50%);
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   pointer-events: none;
 }
 
-.services-dial__nodes {
+.services-arc__list {
   position: relative;
   width: 100%;
-  height: 100%;
+  height: 640px;
 }
 
-.services-dial__node {
+.services-arc__item {
   position: absolute;
+  /* Circle center is at left: -520px + 410px = -110px */
+  left: -110px;
   top: 50%;
-  /* Center of the 520px circle is at right: 110px + 260px = 370px */
-  right: 370px;
-  /* Position along the 260px-radius circle: angles -42deg, -14deg, 14deg, 42deg */
-  --angle: calc((var(--idx) - 1.5) * 28deg);
-  transform: translate(50%, -50%) rotate(var(--angle)) translateX(260px) rotate(calc(-1 * var(--angle)));
-  display: flex;
-  align-items: center;
-  gap: 1.35rem;
-  background: none;
-  border: none;
-  padding: 0.4rem;
-  cursor: pointer;
-  color: rgba(255, 255, 255, 0.28);
-  transition: color 0.25s ease, transform 0.25s ease;
-}
-
-.services-dial__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.28);
-  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-  flex-shrink: 0;
-}
-
-.services-dial__symbol {
-  width: 34px;
-  height: 34px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.25s ease;
-}
-
-.services-dial__symbol svg {
-  width: 100%;
-  height: 100%;
-}
-
-.services-dial__node:hover {
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.services-dial__node.is-active {
-  color: var(--clr-white);
-}
-
-.services-dial__node.is-active .services-dial__dot {
-  background: var(--clr-blue);
-  transform: scale(1.45);
-  box-shadow: 0 0 12px rgba(59, 130, 246, 0.7);
-}
-
-.services-dial__node.is-active .services-dial__symbol {
-  color: var(--clr-yellow);
-  transform: scale(1.18);
-}
-
-.services-dial__detail {
+  --angle: calc((var(--idx) - 1.5) * 24deg);
+  transform: translateY(-50%) rotate(var(--angle)) translateX(410px) rotate(calc(-1 * var(--angle))) translateX(-28px);
   display: flex;
   align-items: flex-start;
-  gap: 2.25rem;
-  padding-left: 1rem;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  gap: 1.75rem;
+  width: min(620px, calc(100vw - 260px));
 }
 
-.services-dial__detail.is-switching {
-  opacity: 0;
-  transform: translateY(6px);
-}
-
-.services-dial__active-symbol {
-  width: 72px;
-  height: 72px;
+.services-arc__badge {
+  width: 56px;
+  height: 56px;
   flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(13, 18, 30, 0.96);
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
   color: var(--clr-white);
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 13px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.services-dial__active-symbol svg {
+.services-arc__badge svg {
   width: 100%;
   height: 100%;
 }
 
-.services-dial__content {
-  max-width: 520px;
+.services-arc__item:hover .services-arc__badge {
+  border-color: var(--clr-blue);
+  color: var(--clr-yellow);
+  transform: scale(1.08);
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.45);
 }
 
-.services-dial__title {
-  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+.services-arc__title {
+  font-size: clamp(1.1rem, 1.5vw, 1.32rem);
   font-weight: 700;
   color: var(--clr-white);
+  margin-bottom: 0.35rem;
+  transition: color 0.25s ease;
+}
+
+.services-arc__item:hover .services-arc__title {
+  color: var(--clr-blue);
+}
+
+.services-arc__desc {
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 0.88rem;
+  line-height: 1.55;
   margin-bottom: 0.65rem;
 }
 
-.services-dial__desc {
-  color: rgba(255, 255, 255, 0.68);
-  font-size: 0.95rem;
-  line-height: 1.7;
-  margin-bottom: 1.25rem;
-}
-
-.services-dial__tags {
+.services-arc__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
-.services-dial__tags span {
+.services-arc__tags span {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  padding: 0.28rem 0.68rem;
+  font-size: 0.7rem;
+  padding: 0.2rem 0.55rem;
   border-radius: 4px;
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  border: 1px solid rgba(59, 130, 246, 0.28);
   background: rgba(59, 130, 246, 0.08);
   color: var(--clr-blue);
 }
 
 @media (max-width: 900px) {
-  .services-dial {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+  .services-arc {
     min-height: auto;
   }
 
-  .services-dial__arc-wrap {
-    width: 100%;
-    height: auto;
-  }
-
-  .services-dial__arc {
+  .services-arc__circle {
     display: none;
   }
 
-  .services-dial__nodes {
+  .services-arc__list {
+    height: auto;
     display: flex;
-    justify-content: flex-start;
-    gap: 1.25rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  }
-
-  .services-dial__node {
-    position: static;
-    transform: none;
-    flex-direction: column-reverse;
-    gap: 0.5rem;
-  }
-
-  .services-dial__detail {
     flex-direction: column;
-    gap: 1.25rem;
-    padding-left: 0;
+    gap: 2rem;
+    padding-left: 1.75rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+    margin-left: 1.4rem;
   }
 
-  .services-dial__active-symbol {
-    width: 54px;
-    height: 54px;
+  .services-arc__item {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+    gap: 1rem;
+  }
+
+  .services-arc__badge {
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    margin-left: calc(-1.75rem - 22px);
   }
 }
