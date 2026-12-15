@@ -2798,13 +2798,14 @@ textarea::placeholder {
 
 .services-arc__circle {
   position: absolute;
-  left: -1460px;
+  left: -1510px;
   top: 50%;
   width: 1600px;
   height: 1600px;
   transform: translateY(-50%);
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 2px solid rgba(59, 130, 246, 0.45);
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.35), inset 0 0 14px rgba(59, 130, 246, 0.18);
   pointer-events: none;
 }
 
@@ -2816,8 +2817,8 @@ textarea::placeholder {
 
 .services-arc__item {
   position: absolute;
-  /* Circle center is at left: -1460px + 800px = -660px */
-  left: -660px;
+  /* Circle center is at left: -1510px + 800px = -710px */
+  left: -710px;
   top: 50%;
   --angle: calc((var(--idx) - var(--active-idx, 1.5)) * 10deg);
   transform: translateY(-50%) rotate(var(--angle)) translateX(800px) rotate(calc(-1 * var(--angle))) translateX(-28px);
