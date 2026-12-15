@@ -320,3 +320,175 @@ if (filterChips && projectsGrid) {
 
   fetchProjects();
 }
+
+/* ── GUIDE AVATAR (ALL PROJECTS & DETAIL) ── */
+(() => {
+  const wrap = document.getElementById('guideAvatar');
+  const img = document.getElementById('guideAvatarImg');
+  const bubble = document.getElementById('guideBubble');
+  const bubbleText = document.getElementById('guideBubbleText');
+  if (!wrap || !img) return;
+
+  const EXPRESSIONS = ['idle', 'happy', 'cool', 'talking', 'thumbsup', 'peace', 'excited', 'grumpy'];
+  const IDLE_SEQUENCE = [
+    { frame: 'idle_1', ms: 1600 },
+    { frame: 'idle_2', ms: 180 },
+    { frame: 'idle_3', ms: 160 },
+    { frame: 'idle_6', ms: 1100 },
+    { frame: 'idle_4', ms: 180 },
+    { frame: 'idle_5', ms: 180 },
+    { frame: 'idle_3', ms: 150 }
+  ];
+
+  let idleTimer = null;
+  let idleStep = 0;
+  let afkAnimTimer = null;
+  let afkStep = 0;
+  let afkTimer = null;
+  let wakeTimer = null;
+  let typeTimer = null;
+  let hideBubbleTimer = null;
+  let clickIndex = -1;
+  let resetClickTimer = null;
+  let isAfk = false;
+  let wakeActive = false;
+  let isHovering = false;
+
+  function setSprite(name) {
+    const nextSrc = `images/guide/${name}.webp`;
+    if (img.getAttribute('src') !== nextSrc) img.setAttribute('src', nextSrc);
+  }
+
+  function stopIdleLoop() { clearTimeout(idleTimer); idleTimer = null; }
+  function runIdleLoop() {
+    stopIdleLoop();
+    const step = IDLE_SEQUENCE[idleStep % IDLE_SEQUENCE.length];
+    setSprite(step.frame);
+    idleStep = (idleStep + 1) % IDLE_SEQUENCE.length;
+    idleTimer = setTimeout(runIdleLoop, step.ms);
+  }
+
+  function stopAfkLoop() { clearTimeout(afkAnimTimer); afkAnimTimer = null; }
+  function runAfkLoop() {
+    stopAfkLoop();
+    const introFrames = ['afk_1', 'afk_2', 'afk_3'];
+    const loopFrames = ['afk_4', 'afk_5'];
+    if (afkStep < introFrames.length) {
+      setSprite(introFrames[afkStep]);
+      afkStep += 1;
+      afkAnimTimer = setTimeout(runAfkLoop, 420);
+    } else {
+      const idx = (afkStep - introFrames.length) % loopFrames.length;
+      setSprite(loopFrames[idx]);
+      afkStep += 1;
+      afkAnimTimer = setTimeout(runAfkLoop, 850);
+    }
+  }
+
+  function applyExpression(name) {
+    if (name === 'idle') {
+      stopAfkLoop();
+      wrap.classList.remove('is-shaking', 'is-afk');
+      wrap.classList.add('is-idle');
+      if (!idleTimer) { idleStep = 0; runIdleLoop(); }
+      return;
+    }
+    stopIdleLoop();
+    wrap.classList.remove('is-idle');
+    if (name === 'afk') {
+      wrap.classList.add('is-afk');
+      if (!afkAnimTimer) { afkStep = 0; runAfkLoop(); }
+      return;
+    }
+    stopAfkLoop();
+    wrap.classList.remove('is-afk');
+    setSprite(name);
+  }
+
+  function hideBubble() {
+    if (!bubble) return;
+    clearInterval(typeTimer);
+    clearTimeout(hideBubbleTimer);
+    bubble.classList.remove('is-visible');
+    bubble.setAttribute('aria-hidden', 'true');
+  }
+
+  function showBubble(message, durationMs = 2400) {
+    if (!bubble || !bubbleText) return;
+    clearInterval(typeTimer);
+    clearTimeout(hideBubbleTimer);
+    bubbleText.textContent = '';
+    bubble.classList.add('is-visible');
+    bubble.setAttribute('aria-hidden', 'false');
+    let idx = 0;
+    typeTimer = setInterval(() => {
+      idx += 1;
+      bubbleText.textContent = message.slice(0, idx);
+      if (idx >= message.length) {
+        clearInterval(typeTimer);
+        hideBubbleTimer = setTimeout(hideBubble, durationMs);
+      }
+    }, 24);
+  }
+
+  function syncExpression() {
+    if (wakeActive) return;
+    if (isAfk) { applyExpression('afk'); return; }
+    if (clickIndex >= 0) { applyExpression(EXPRESSIONS[clickIndex]); return; }
+    if (isHovering) { applyExpression('happy'); return; }
+    applyExpression('idle');
+  }
+
+  function activateAfk() {
+    if (wakeActive) return false;
+    if (isAfk) return true;
+    isHovering = false;
+    hideBubble();
+    isAfk = true;
+    applyExpression('afk');
+    return true;
+  }
+
+  function scheduleAfk(delay = 8000) {
+    clearTimeout(afkTimer);
+    afkTimer = setTimeout(() => {
+      if (!activateAfk()) scheduleAfk(2000);
+    }, delay);
+  }
+
+  function resetAfkTimer() {
+    if (isAfk) {
+      isAfk = false;
+      wakeActive = true;
+      applyExpression('grumpy');
+      clearTimeout(wakeTimer);
+      wakeTimer = setTimeout(() => { wakeActive = false; syncExpression(); }, 2200);
+      showBubble('DARI MANA WOI!!', 2200);
+    }
+    scheduleAfk(8000);
+  }
+
+  ['mousemove', 'mouseenter', 'scroll', 'keydown', 'touchstart', 'click'].forEach(evt => {
+    window.addEventListener(evt, resetAfkTimer, { passive: true });
+  });
+  document.addEventListener('mouseleave', () => {
+    clearTimeout(afkTimer);
+    if (!activateAfk()) scheduleAfk(2000);
+  });
+  window.addEventListener('blur', () => {
+    clearTimeout(afkTimer);
+    if (!activateAfk()) scheduleAfk(2000);
+  });
+
+  wrap.addEventListener('mouseenter', () => { isHovering = true; syncExpression(); });
+  wrap.addEventListener('mouseleave', () => { isHovering = false; clickIndex = -1; syncExpression(); });
+  wrap.addEventListener('click', () => {
+    clickIndex = (clickIndex + 1) % EXPRESSIONS.length;
+    syncExpression();
+    clearTimeout(resetClickTimer);
+    resetClickTimer = setTimeout(() => { clickIndex = -1; syncExpression(); }, 2500);
+  });
+
+  applyExpression('idle');
+  scheduleAfk(8000);
+})();
