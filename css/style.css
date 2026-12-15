@@ -2716,6 +2716,15 @@ textarea::placeholder {
     gap: 0.65rem;
     transform: translateY(-50%);
   }
+  .floating-socials a {
+    width: 28px;
+    height: 28px;
+  }
+
+  .floating-socials svg {
+    width: 24px;
+    height: 24px;
+  }
 }
 
 /* ── SERVICES EXPANDABLE ACCORDION ROWS ── */
@@ -2866,7 +2875,6 @@ textarea::placeholder {
   }
 }
 
-/* ── SERVICES GRAVITY BACKGROUND LOGOS ─── */
 .services {
   position: relative;
   overflow: hidden;
@@ -2877,58 +2885,85 @@ textarea::placeholder {
   z-index: 2;
 }
 
+/* ── SERVICES TECH STACK BACKGROUND GLOW ─── */
 .services-gravity {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  align-content: center;
+  align-items: center;
+  justify-items: center;
+  padding-inline: clamp(1.25rem, 3vw, 3rem);
   pointer-events: none;
   overflow: hidden;
 }
 
 .gravity-logo {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 128px;
-  height: 128px;
+  width: 64px;
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0.32;
-  will-change: transform;
-  user-select: none;
-  filter: brightness(0.7) drop-shadow(0 3px 10px rgba(0, 0, 0, 0.28));
+  opacity: 0.18;
+  filter: grayscale(0.45) brightness(0.76);
+  transform: scale(1);
 }
 
 .gravity-logo img {
-  width: 104px;
-  height: 104px;
+  width: 50px;
+  height: 50px;
   display: block;
   object-fit: contain;
 }
 
-.gravity-logo--github img {
+.gravity-logo--github img,
+.gravity-logo--unreal-engine img {
   filter: brightness(0) invert(1);
 }
 
-.gravity-logo span {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+.services-gravity.is-active .gravity-logo {
+  animation: tech-stack-glow 19.5s ease-in-out infinite;
+  animation-delay: var(--logo-delay, 0s);
 }
+
+@keyframes tech-stack-glow {
+  0%, 4% {
+    opacity: 0.56;
+    filter: grayscale(0) brightness(0.92) drop-shadow(0 0 12px rgba(93, 155, 255, 0.44));
+    transform: scale(1.08);
+  }
+  5%, 100% {
+    opacity: 0.18;
+    filter: grayscale(0.45) brightness(0.76);
+    transform: scale(1);
+  }
+}
+
 @media (max-width: 768px) {
+  .services-gravity {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(1.5rem, 4vh, 2.5rem) 0;
+    padding: calc(var(--header-h) + 1rem) 1rem calc(5rem + env(safe-area-inset-bottom));
+  }
+
   .gravity-logo {
-    width: 56px;
-    height: 56px;
-    opacity: 0.14;
-    filter: brightness(0.62) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.2));
+    width: 48px;
+    height: 48px;
   }
 
   .gravity-logo img {
-    width: 46px;
-    height: 46px;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-gravity.is-active .gravity-logo {
+    animation: none;
+    opacity: 0.18;
+    filter: grayscale(0.45) brightness(0.78);
+    transform: none;
   }
 }

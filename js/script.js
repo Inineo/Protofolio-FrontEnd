@@ -1567,11 +1567,10 @@ if (contactForm) {
   });
 })();
 
-/* ── SERVICES GRAVITY BACKGROUND LOGOS ─── */
+/* ── SERVICES TECH STACK GLOW ─── */
 (() => {
   const container = document.getElementById('servicesGravity');
-  const section = document.getElementById('services');
-  if (!container || !section) return;
+  if (!container) return;
 
   const LOGOS = [
     { name: 'Next.js', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/nextjs/nextjs-original.svg' },
@@ -1591,125 +1590,21 @@ if (contactForm) {
     { name: 'Codex', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/codex/codex-original.svg' }
   ];
 
-  let started = false;
-  const isMobile = window.matchMedia('(max-width: 768px)').matches;
-  const deviceWidth = Math.min(window.screen.width, window.screen.height);
-  const isIPhone12to16 = /iPhone/i.test(navigator.userAgent) && deviceWidth >= 375 && deviceWidth <= 440;
-  const radius = isMobile ? 28 : 64;
-  const diameter = radius * 2;
-  const targetSpeed = isIPhone12to16 ? 0.75 : isMobile ? 1.2 : 2.8;
-  const bodies = [];
-  let rafId = null;
+  const fragment = document.createDocumentFragment();
+  LOGOS.forEach((item, index) => {
+    const logo = document.createElement('div');
+    logo.className = 'gravity-logo';
+    if (item.name === 'GitHub') logo.classList.add('gravity-logo--github');
+    if (item.name === 'Unreal Engine') logo.classList.add('gravity-logo--unreal-engine');
+    logo.title = item.name;
+    logo.style.setProperty('--logo-delay', `${index * 1.3}s`);
+    logo.innerHTML = `<img src="${item.src}" alt="" draggable="false">`;
+    fragment.appendChild(logo);
+  });
+  container.appendChild(fragment);
 
-  function spawnLogo(item, index) {
-    const w = container.clientWidth || window.innerWidth;
-    const h = container.clientHeight || 520;
-    const el = document.createElement('div');
-    el.className = 'gravity-logo' + (item.name === 'GitHub' ? ' gravity-logo--github' : '');
-    el.setAttribute('role', 'img');
-    el.setAttribute('aria-label', item.name);
-    el.title = item.name;
-    el.innerHTML = `<img src="${item.src}" alt="" draggable="false"><span>${item.name}</span>`;
-    container.appendChild(el);
-
-    bodies.push({
-      el,
-      entered: false,
-      x: w + diameter,
-      y: Math.max(0, h * 0.5 - radius),
-      vx: -targetSpeed,
-      vy: (Math.random() - 0.5) * 0.08,
-      angle: isMobile ? 0 : (Math.random() - 0.5) * 8,
-      va: isMobile ? 0 : (Math.random() - 0.5) * 0.04
-    });
-  }
-
-  function step() {
-    const w = container.clientWidth || window.innerWidth;
-    const h = container.clientHeight || 520;
-    const restitution = 0.86;
-
-    for (const b of bodies) {
-      b.x += b.vx;
-      b.y += b.vy;
-      b.angle += b.va;
-      b.va *= 0.985;
-
-      if (!b.entered && b.x <= w - diameter) b.entered = true;
-      if (b.entered) {
-        if (b.x < 0) {
-          b.x = 0;
-          b.vx = Math.abs(b.vx) * restitution;
-        } else if (b.x + diameter > w) {
-          b.x = w - diameter;
-          b.vx = -Math.abs(b.vx) * restitution;
-        }
-      }
-
-      if (b.y < 0) {
-        b.y = 0;
-        b.vy = Math.abs(b.vy) * restitution;
-      } else if (b.y + diameter > h) {
-        b.y = h - diameter;
-        b.vy = -Math.abs(b.vy) * restitution;
-      }
-    }
-
-    for (let i = 0; i < bodies.length; i++) {
-      for (let j = i + 1; j < bodies.length; j++) {
-        const a = bodies[i];
-        const b = bodies[j];
-        const dx = b.x - a.x;
-        const dy = b.y - a.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist > 0 && dist < diameter) {
-          const nx = dx / dist;
-          const ny = dy / dist;
-          const overlap = (diameter - dist) * 0.5;
-          a.x -= nx * overlap;
-          a.y -= ny * overlap;
-          b.x += nx * overlap;
-          b.y += ny * overlap;
-
-          const relativeVelocity = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
-          if (relativeVelocity < 0) {
-            const impulse = -(1 + restitution) * relativeVelocity * 0.5;
-            a.vx -= impulse * nx;
-            a.vy -= impulse * ny;
-            b.vx += impulse * nx;
-            b.vy += impulse * ny;
-          }
-        }
-      }
-    }
-
-    for (const b of bodies) {
-      const speed = Math.hypot(b.vx, b.vy);
-      if (speed > 0.001) {
-        b.vx = (b.vx / speed) * targetSpeed;
-        b.vy = (b.vy / speed) * targetSpeed;
-      }
-      b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0) rotate(${b.angle.toFixed(1)}deg)`;
-    }
-
-    rafId = requestAnimationFrame(step);
-  }
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting && !started) {
-        started = true;
-        observer.disconnect();
-        const spawnInterval = Math.round(((diameter + 8) / (targetSpeed * 60)) * 1000);
-        LOGOS.forEach((item, i) => {
-          setTimeout(() => {
-            spawnLogo(item, i);
-            if (!rafId) rafId = requestAnimationFrame(step);
-          }, i * spawnInterval);
-        });
-      }
-    });
-  }, { threshold: 0.2 });
-
-  observer.observe(section);
+  const observer = new IntersectionObserver(([entry]) => {
+    container.classList.toggle('is-active', entry.isIntersecting);
+  }, { threshold: 0.15 });
+  observer.observe(container);
 })();
