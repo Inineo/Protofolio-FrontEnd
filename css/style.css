@@ -2716,23 +2716,23 @@ textarea::placeholder {
 .services-dial {
   position: relative;
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 320px 1fr;
   align-items: center;
-  gap: 3rem;
-  min-height: 420px;
+  gap: 3.5rem;
+  min-height: 440px;
   padding: 2rem 0;
 }
 
 .services-dial__arc-wrap {
   position: relative;
-  width: 260px;
-  height: 420px;
+  width: 320px;
+  height: 440px;
   overflow: visible;
 }
 
 .services-dial__arc {
   position: absolute;
-  right: 92px;
+  right: 110px;
   top: 50%;
   width: 520px;
   height: 520px;
@@ -2751,9 +2751,10 @@ textarea::placeholder {
 .services-dial__node {
   position: absolute;
   top: 50%;
-  right: 92px;
-  /* Position along the 260px-radius circle: angles -48deg, -16deg, 16deg, 48deg */
-  --angle: calc((var(--idx) - 1.5) * 32deg);
+  /* Center of the 520px circle is at right: 110px + 260px = 370px */
+  right: 370px;
+  /* Position along the 260px-radius circle: angles -42deg, -14deg, 14deg, 42deg */
+  --angle: calc((var(--idx) - 1.5) * 28deg);
   transform: translate(50%, -50%) rotate(var(--angle)) translateX(260px) rotate(calc(-1 * var(--angle)));
   display: flex;
   align-items: center;
