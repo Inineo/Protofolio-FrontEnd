@@ -1566,3 +1566,137 @@ if (contactForm) {
     });
   });
 })();
+
+/* ── SERVICES GRAVITY BACKGROUND LOGOS ─── */
+(() => {
+  const container = document.getElementById('servicesGravity');
+  const section = document.getElementById('services');
+  if (!container || !section) return;
+
+  const LOGOS = [
+    { name: 'Next.js', color: '#ffffff', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9" fill="#050505" stroke="none"/><path d="M9 15V9l7 9M15 9v3.5" stroke="#fff"/></svg>' },
+    { name: 'PHP', color: '#777bb4', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="10" ry="6" fill="#777bb4" stroke="none"/><path d="M7 14v-4h2a1.5 1.5 0 0 1 0 3H7M12 10v4M15 14v-4h2a1.5 1.5 0 0 1 0 3h-2" stroke="#10131a"/></svg>' },
+    { name: 'HTML', color: '#e34f26', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3h16l-1.5 16L12 21l-6.5-2L4 3z" fill="#e34f26" stroke="none"/><text x="7" y="17" font-size="13" font-weight="900" fill="#fff" stroke="none">5</text></svg>' },
+    { name: 'JavaScript', color: '#f7df1e', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" fill="#f7df1e" stroke="none"/><text x="6" y="17" font-size="10" font-weight="900" fill="#111" stroke="none">JS</text></svg>' },
+    { name: 'TypeScript', color: '#3178c6', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" fill="#3178c6" stroke="none"/><text x="6" y="17" font-size="10" font-weight="900" fill="#fff" stroke="none">TS</text></svg>' },
+    { name: 'Godot', color: '#478cbf', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 10l2-4 3 1.5L12 6l2 1.5L17 6l2 4v5a6 6 0 0 1-14 0v-5z"/><circle cx="9.5" cy="13" r="1" fill="currentColor"/><circle cx="14.5" cy="13" r="1" fill="currentColor"/></svg>' },
+    { name: 'Unreal Engine', color: '#ffffff', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 8.5v5a3 3 0 0 0 6 0v-5"/></svg>' },
+    { name: 'Blender', color: '#e87d0d', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="13" cy="13" r="5"/><circle cx="13" cy="13" r="1.8" fill="currentColor"/><path d="M4 13h4M6 8l4.5 2.5M9 5l3 4"/></svg>' },
+    { name: 'Python', color: '#3776ab', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4c-3 0-4 1.2-4 3v2h4v1H7c-2 0-3 1.2-3 3.5S5 17 7 17h1v-2c0-1.5 1-2.5 2.5-2.5h4c1.5 0 2.5-1 2.5-2.5V7c0-1.8-1-3-5-3z"/><path d="M12 20c3 0 4-1.2 4-3v-2h-4v-1h5c2 0 3-1.2 3-3.5S19 7 17 7h-1v2c0 1.5-1 2.5-2.5 2.5h-4C8 11.5 7 12.5 7 14v3c0 1.8 1 3 5 3z"/></svg>' },
+    { name: 'Supabase', color: '#3ecf8e', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 3L5 14h6l-1 7 9-11h-6l0-7z"/></svg>' },
+    { name: 'GitHub', color: '#ffffff', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-4 1.2-4-2-6-2.5m12 4.5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>' },
+    { name: 'Claude Code', color: '#d97757', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg>' },
+    { name: 'Gemini', color: '#a58bfa', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c1 5 4 8 9 9-5 1-8 4-9 9-1-5-4-8-9-9 5-1 8-4 9-9z"/></svg>' },
+    { name: 'Antigravity', color: '#8b5cf6', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4l6 15-6-3.5L6 19l6-15z"/></svg>' },
+    { name: 'Codex', color: '#10a37f', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg>' }
+  ];
+
+  let started = false;
+  const radius = 48;
+  const diameter = radius * 2;
+  const bodies = [];
+  let rafId = null;
+
+  function spawnLogo(item, index) {
+    const w = container.clientWidth || window.innerWidth;
+    const h = container.clientHeight || 520;
+    const el = document.createElement('div');
+    el.className = 'gravity-logo';
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', item.name);
+    el.title = item.name;
+    el.style.setProperty('--logo-color', item.color);
+    el.innerHTML = `${item.svg}<span>${item.name}</span>`;
+    container.appendChild(el);
+
+    bodies.push({
+      el,
+      entered: false,
+      x: w + diameter + Math.random() * 150,
+      y: h * (0.16 + Math.random() * 0.48),
+      vx: -(13 + Math.random() * 7),
+      vy: -8 - Math.random() * 8,
+      angle: (Math.random() - 0.5) * 30,
+      va: -(2 + Math.random() * 3)
+    });
+  }
+
+  function step() {
+    const w = container.clientWidth || window.innerWidth;
+    const h = container.clientHeight || 520;
+    const restitution = 0.86;
+
+    for (let i = 0; i < bodies.length; i++) {
+      const b = bodies[i];
+      b.x += b.vx;
+      b.y += b.vy;
+      b.angle += b.va;
+      b.va *= 0.985;
+
+      if (!b.entered && b.x <= w - diameter) b.entered = true;
+      if (b.entered) {
+        if (b.x < 0) {
+          b.x = 0;
+          b.vx = Math.abs(b.vx) * restitution;
+        } else if (b.x + diameter > w) {
+          b.x = w - diameter;
+          b.vx = -Math.abs(b.vx) * restitution;
+        }
+
+      if (b.y < 0) {
+        b.y = 0;
+        b.vy = Math.abs(b.vy) * restitution;
+      } else if (b.y + diameter > h) {
+        b.y = h - diameter;
+        b.vy = -Math.abs(b.vy) * restitution;
+      }
+    }
+
+    for (let i = 0; i < bodies.length; i++) {
+      for (let j = i + 1; j < bodies.length; j++) {
+        const a = bodies[i];
+        const b = bodies[j];
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 0 && dist < diameter) {
+          const nx = dx / dist;
+          const ny = dy / dist;
+          const overlap = (diameter - dist) * 0.5;
+          a.x -= nx * overlap;
+          a.y -= ny * overlap;
+          b.x += nx * overlap;
+          b.y += ny * overlap;
+
+          const relativeVelocity = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+          if (relativeVelocity < 0) {
+            const impulse = -(1 + restitution) * relativeVelocity * 0.5;
+            a.vx -= impulse * nx;
+            a.vy -= impulse * ny;
+            b.vx += impulse * nx;
+            b.vy += impulse * ny;
+          }
+        }
+      }
+    }
+
+    for (const b of bodies) {
+      b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0) rotate(${b.angle.toFixed(1)}deg)`;
+    }
+
+    rafId = requestAnimationFrame(step);
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !started) {
+        started = true;
+        observer.disconnect();
+        LOGOS.forEach((item, i) => spawnLogo(item, i));
+        if (!rafId) rafId = requestAnimationFrame(step);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  observer.observe(section);
+})();

@@ -2859,3 +2859,54 @@ textarea::placeholder {
     padding-left: 0;
   }
 }
+
+/* ── SERVICES GRAVITY BACKGROUND LOGOS ─── */
+.services {
+  position: relative;
+  overflow: hidden;
+}
+
+.services .container {
+  position: relative;
+  z-index: 2;
+}
+
+.services-gravity {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.gravity-logo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--logo-color, #fff);
+  opacity: 0.34;
+  will-change: transform;
+  user-select: none;
+  filter: brightness(0.72) drop-shadow(0 3px 10px rgba(0, 0, 0, 0.28));
+}
+
+.gravity-logo svg {
+  width: 74px;
+  height: 74px;
+  display: block;
+  stroke-width: 2.2;
+}
+
+.gravity-logo span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
