@@ -1516,7 +1516,35 @@ if (contactForm) {
 /* ── SERVICES QUARTER-CIRCLE ARC INTERACTION ── */
 (() => {
   const arc = document.getElementById('servicesArc');
+  const panel = document.getElementById('servicesDetailPanel');
+  const titleEl = document.getElementById('servicesDetailTitle');
+  const descEl = document.getElementById('servicesDetailDesc');
+  const tagsEl = document.getElementById('servicesDetailTags');
   if (!arc) return;
+
+  const SERVICES_DATA = [
+    {
+      title: 'Fullstack Web Development',
+      desc: 'Membangun aplikasi web end-to-end — mulai dari antarmuka yang responsif dan interaktif hingga API serta database yang cepat dan scalable.',
+      tags: ['React', 'Next.js', 'Node.js', 'Supabase', 'PostgreSQL', 'REST API', 'Motion UI']
+    },
+    {
+      title: 'AI Engineering & Automation',
+      desc: 'Mengintegrasikan kecerdasan AI ke dalam produk nyata — mulai dari chatbot cerdas, RAG pipeline, AI workflow automation, hingga custom AI agent.',
+      tags: ['Python', 'LLM', 'RAG', 'AI Agents', 'OpenAI / Gemini', 'Prompt Engineering']
+    },
+    {
+      title: 'UI/UX & Product Design',
+      desc: 'Merancang antarmuka yang estetik sekaligus membumi dengan kebutuhan pengguna — dari riset alur user, wireframe, hingga design system dan micro-interaction.',
+      tags: ['Figma', 'User Flow', 'Design System', 'Prototyping', 'Micro-interaction', 'UX Research']
+    },
+    {
+      title: 'System Analyst & Architecture',
+      desc: 'Memetakan kebutuhan bisnis dan teknis menjadi blueprint sistem serta PRD yang terstruktur, sekaligus mengawal eksekusi tim secara agile.',
+      tags: ['Flowchart', 'Use Case', 'Activity Diagram', 'ERD', 'PRD', 'Scrum Master', 'Architecture']
+    }
+  ];
+
   const items = arc.querySelectorAll('.services-arc__item');
 
   items.forEach(item => {
@@ -1528,9 +1556,17 @@ if (contactForm) {
 
       if (wasActive) {
         arc.style.setProperty('--active-idx', '1.5');
+        if (panel) panel.classList.remove('is-visible');
       } else {
         item.classList.add('is-active');
         arc.style.setProperty('--active-idx', String(idx));
+        const data = SERVICES_DATA[idx];
+        if (panel && data) {
+          if (titleEl) titleEl.textContent = data.title;
+          if (descEl) descEl.textContent = data.desc;
+          if (tagsEl) tagsEl.innerHTML = data.tags.map(t => `<span>${t}</span>`).join('');
+          panel.classList.add('is-visible');
+        }
       }
     });
   });

@@ -312,16 +312,24 @@
     <!-- ░░░░░░░░░░ SERVICES ░░░░░░░░░░ -->
     <section class="services section" id="services">
       <div class="container">
-        <div class="section-header fade-in">
-          <div class="section-label">
-            <span class="section-label__num">02</span>
-            <span class="section-label__line"></span>
-            <span>services.exe</span>
+        <div class="services-top">
+          <div class="section-header fade-in">
+            <div class="section-label">
+              <span class="section-label__num">02</span>
+              <span class="section-label__line"></span>
+              <span>services.exe</span>
+            </div>
+            <h2 class="section-heading">
+              Apa yang saya<br /><span class="accent">tawarkan</span> untukmu
+            </h2>
+            <p class="section-sub">Dari ide ke produk — saya handle semuanya dengan presisi dan estetika tinggi.</p>
           </div>
-          <h2 class="section-heading">
-            Apa yang saya<br /><span class="accent">tawarkan</span> untukmu
-          </h2>
-          <p class="section-sub">Dari ide ke produk — saya handle semuanya dengan presisi dan estetika tinggi.</p>
+
+          <div class="services-detail-panel" id="servicesDetailPanel" aria-live="polite">
+            <h3 class="services-detail-panel__title" id="servicesDetailTitle"></h3>
+            <p class="services-detail-panel__desc" id="servicesDetailDesc"></p>
+            <div class="services-detail-panel__tags" id="servicesDetailTags"></div>
+          </div>
         </div>
 
         <div class="services-arc" id="servicesArc" style="--active-idx: 1.5;">
@@ -337,17 +345,7 @@
                   <path d="M15 20l-3.5 3.5L15 27M25 20l3.5 3.5L25 27M21.5 19l-3 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </div>
-              <div class="services-arc__body">
-                <h3 class="services-arc__title">Fullstack Web Development</h3>
-                <div class="services-arc__extra">
-                  <p class="services-arc__desc">
-                    Membangun aplikasi web end-to-end — mulai dari antarmuka yang responsif dan interaktif hingga API serta database yang cepat dan scalable.
-                  </p>
-                  <div class="services-arc__tags">
-                    <span>React</span><span>Next.js</span><span>Node.js</span><span>Supabase</span><span>PostgreSQL</span><span>REST API</span><span>Motion UI</span>
-                  </div>
-                </div>
-              </div>
+              <span class="services-arc__title">Fullstack Web Development</span>
             </button>
 
             <button type="button" class="services-arc__item" data-idx="1" style="--idx: 1;">
@@ -361,17 +359,7 @@
                   <path d="M11 12.8L16 16.5M29 12.8L24 16.5M11 27.2L16 23.5M29 27.2L24 23.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
                 </svg>
               </div>
-              <div class="services-arc__body">
-                <h3 class="services-arc__title">AI Engineering &amp; Automation</h3>
-                <div class="services-arc__extra">
-                  <p class="services-arc__desc">
-                    Mengintegrasikan kecerdasan AI ke dalam produk nyata — mulai dari chatbot cerdas, RAG pipeline, AI workflow automation, hingga custom AI agent.
-                  </p>
-                  <div class="services-arc__tags">
-                    <span>Python</span><span>LLM</span><span>RAG</span><span>AI Agents</span><span>OpenAI / Gemini</span><span>Prompt Engineering</span>
-                  </div>
-                </div>
-              </div>
+              <span class="services-arc__title">AI Engineering &amp; Automation</span>
             </button>
 
             <button type="button" class="services-arc__item" data-idx="2" style="--idx: 2;">
@@ -382,17 +370,7 @@
                   <rect x="19" y="19" width="11" height="9" rx="1.5" stroke="currentColor" stroke-width="2" />
                 </svg>
               </div>
-              <div class="services-arc__body">
-                <h3 class="services-arc__title">UI/UX &amp; Product Design</h3>
-                <div class="services-arc__extra">
-                  <p class="services-arc__desc">
-                    Merancang antarmuka yang estetik sekaligus membumi dengan kebutuhan pengguna — dari riset alur user, wireframe, hingga design system dan micro-interaction.
-                  </p>
-                  <div class="services-arc__tags">
-                    <span>Figma</span><span>User Flow</span><span>Design System</span><span>Prototyping</span><span>Micro-interaction</span><span>UX Research</span>
-                  </div>
-                </div>
-              </div>
+              <span class="services-arc__title">UI/UX &amp; Product Design</span>
             </button>
 
             <button type="button" class="services-arc__item" data-idx="3" style="--idx: 3;">
@@ -404,17 +382,7 @@
                   <path d="M20 12v6m0 0h-10v4m10 -4h10v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </div>
-              <div class="services-arc__body">
-                <h3 class="services-arc__title">System Analyst &amp; Architecture</h3>
-                <div class="services-arc__extra">
-                  <p class="services-arc__desc">
-                    Memetakan kebutuhan bisnis dan teknis menjadi blueprint sistem serta PRD yang terstruktur, sekaligus mengawal eksekusi tim secara agile.
-                  </p>
-                  <div class="services-arc__tags">
-                    <span>Flowchart</span><span>Use Case</span><span>Activity Diagram</span><span>ERD</span><span>PRD</span><span>Scrum Master</span><span>Architecture</span>
-                  </div>
-                </div>
-              </div>
+              <span class="services-arc__title">System Analyst &amp; Architecture</span>
             </button>
           </div>
         </div>
