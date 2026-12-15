@@ -2733,16 +2733,16 @@ textarea::placeholder {
 
 .services-arc {
   position: relative;
-  min-height: 540px;
+  min-height: 560px;
   margin-top: 1rem;
 }
 
 .services-arc__circle {
   position: absolute;
-  left: -620px;
+  left: -820px;
   top: 50%;
-  width: 960px;
-  height: 960px;
+  width: 1100px;
+  height: 1100px;
   transform: translateY(-50%);
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -2752,20 +2752,31 @@ textarea::placeholder {
 .services-arc__list {
   position: relative;
   width: 100%;
-  height: 540px;
+  height: 560px;
 }
 
 .services-arc__item {
   position: absolute;
-  /* Circle center is at left: -620px + 480px = -140px */
-  left: -140px;
+  /* Circle center is at left: -820px + 550px = -270px */
+  left: -270px;
   top: 50%;
-  --angle: calc((var(--idx) - 1.5) * 18deg);
-  transform: translateY(-50%) rotate(var(--angle)) translateX(480px) rotate(calc(-1 * var(--angle))) translateX(-28px);
+  --angle: calc((var(--idx) - var(--active-idx, 1.5)) * 10deg);
+  transform: translateY(-50%) rotate(var(--angle)) translateX(550px) rotate(calc(-1 * var(--angle))) translateX(-28px);
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 1.75rem;
-  width: min(600px, calc(100vw - 380px));
+  width: min(560px, calc(100vw - 320px));
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.services-arc__item.is-active {
+  align-items: flex-start;
+  z-index: 2;
 }
 
 .services-arc__badge {
@@ -2789,23 +2800,42 @@ textarea::placeholder {
   height: 100%;
 }
 
-.services-arc__item:hover .services-arc__badge {
+.services-arc__item:hover .services-arc__badge,
+.services-arc__item.is-active .services-arc__badge {
   border-color: var(--clr-blue);
   color: var(--clr-yellow);
-  transform: scale(1.08);
+  transform: scale(1.1);
   box-shadow: 0 0 18px rgba(59, 130, 246, 0.45);
 }
 
 .services-arc__title {
-  font-size: clamp(1.1rem, 1.5vw, 1.32rem);
+  font-size: clamp(1.05rem, 1.45vw, 1.28rem);
   font-weight: 700;
-  color: var(--clr-white);
-  margin-bottom: 0.35rem;
-  transition: color 0.25s ease;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 0;
+  transition: color 0.25s ease, margin-bottom 0.25s ease;
 }
 
-.services-arc__item:hover .services-arc__title {
+.services-arc__item:hover .services-arc__title,
+.services-arc__item.is-active .services-arc__title {
+  color: var(--clr-white);
+}
+
+.services-arc__item.is-active .services-arc__title {
   color: var(--clr-blue);
+  margin-bottom: 0.45rem;
+}
+
+.services-arc__extra {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.38s ease, opacity 0.3s ease;
+}
+
+.services-arc__item.is-active .services-arc__extra {
+  max-height: 240px;
+  opacity: 1;
 }
 
 .services-arc__desc {

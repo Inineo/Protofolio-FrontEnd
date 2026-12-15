@@ -1512,3 +1512,26 @@ if (contactForm) {
   }, 850));
 })();
 
+
+/* ── SERVICES QUARTER-CIRCLE ARC INTERACTION ── */
+(() => {
+  const arc = document.getElementById('servicesArc');
+  if (!arc) return;
+  const items = arc.querySelectorAll('.services-arc__item');
+
+  items.forEach(item => {
+    item.addEventListener('click', () => {
+      const idx = Number(item.dataset.idx);
+      const wasActive = item.classList.contains('is-active');
+
+      items.forEach(el => el.classList.remove('is-active'));
+
+      if (wasActive) {
+        arc.style.setProperty('--active-idx', '1.5');
+      } else {
+        item.classList.add('is-active');
+        arc.style.setProperty('--active-idx', String(idx));
+      }
+    });
+  });
+})();
